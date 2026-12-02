@@ -1,0 +1,103 @@
+<script lang="ts">
+	import type { Bar } from '#lib/core/parse.js';
+	import ChordName from './ChordName.svelte';
+	import { formatNote, itemLabel, type View } from './view.js';
+
+	type Props = {
+		bar: Bar;
+		view: View;
+		/** Outlined: the bar under the text cursor. */
+		selected?: boolean;
+		/** Shown in the corner of the last bar of a repeated row. */
+		times?: number;
+	};
+
+	let { bar, view, selected = false, times = 1 }: Props = $props();
+
+	// A bar shared by several chords has less room for each.
+	const crowded = $derived(
+		bar.items.length > 2 || bar.items.reduce((sum, item) => sum + item.text.length, 0) > 7
+	);
+</script>
+
+<div class="bar" class:selected class:crowded>
+	<div class="chords">
+		{#if bar.same}
+			<span>%</span>
+		{:else}
+			{#each bar.items as item, i (i)}
+				<span class:unknown={!item.chord}>
+					<ChordName label={itemLabel(item, view)} numbers={view.numbers && !!item.chord} />
+				</span>
+			{/each}
+		{/if}
+	</div>
+	{#if bar.note}
+		<div class="note">{formatNote(bar.note)}</div>
+	{/if}
+	{#if times > 1}
+		<div class="times">×{times}</div>
+	{/if}
+</div>
+
+<style>
+	.bar {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 2px;
+		min-width: 0;
+		height: var(--bar-height, 68px);
+		padding: 0 12px;
+		overflow: hidden;
+		border: 1px solid var(--border);
+		border-radius: var(--radius);
+		background: var(--card);
+	}
+
+	.bar.selected {
+		border-color: var(--select);
+		outline: 2px solid var(--select);
+		outline-offset: -2px;
+		background: var(--strip);
+	}
+
+	.chords {
+		display: flex;
+		justify-content: space-between;
+		gap: 6px;
+		font-family: var(--font-display);
+		font-size: var(--chord-size, 24px);
+		font-weight: 600;
+		line-height: 1.15;
+	}
+
+	.crowded .chords {
+		font-size: calc(var(--chord-size, 24px) * 0.8);
+		letter-spacing: -0.02em;
+	}
+
+	.unknown {
+		text-decoration: underline wavy var(--danger);
+		text-decoration-thickness: 1.5px;
+	}
+
+	.note {
+		overflow: hidden;
+		color: var(--text-muted);
+		font-size: 11px;
+		line-height: 1.2;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.times {
+		position: absolute;
+		top: 4px;
+		right: 7px;
+		color: var(--select);
+		font-size: 12px;
+		font-weight: 600;
+	}
+</style>

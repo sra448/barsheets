@@ -10,7 +10,13 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter()
+
+			// A fully static site. Songs only exist in the browser, so 404.html doubles as the app
+			// shell that picks up any URL that wasn't prerendered.
+			adapter: adapter({ fallback: '404.html' }),
+
+			// GitHub Pages serves a site from /<repo-name>; a deploy workflow can pass that in.
+			paths: { base: (process.env.BASE_PATH ?? '') as '' | `/${string}` }
 		})
 	],
 	test: {

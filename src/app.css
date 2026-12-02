@@ -1,0 +1,206 @@
+/* DESIGN TOKENS — see docs/design.md.
+   The five palette colours are the only fixed values. Every other colour is the sea-green hue
+   at another lightness, so a new palette means changing these five lines. */
+:root {
+	--amber-glow: #ff9f1c;
+	--honey-bronze: #ffbf69;
+	--white: #ffffff;
+	--frozen-water: #cbf3f0;
+	--sea-green: #2ec4b6;
+
+	--ink: oklch(from var(--sea-green) 0.277 0.037 h);
+	--deep: oklch(from var(--sea-green) 0.529 0.09 h);
+	--danger: #fca5a5; /* the one colour from outside the palette */
+
+	--font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+	--font-ui: 'Inter Variable', Inter, system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+	--radius: 8px;
+	--gap: 6px;
+	--page-pad: clamp(14px, 2.4vw, 28px) clamp(14px, 3vw, 36px);
+}
+
+/* Light views: chart, editing. */
+:root,
+.light {
+	--page: oklch(from var(--sea-green) 0.985 0.009 h);
+	--card: var(--white);
+	--strip: var(--frozen-water);
+	--border: oklch(from var(--sea-green) 0.868 0.042 h);
+	--text: var(--ink);
+	--text-muted: oklch(from var(--sea-green) 0.476 0.034 h);
+	--select: var(--deep);
+	--action: var(--amber-glow);
+	--on-action: var(--ink);
+	color-scheme: light;
+}
+
+/* Dark views: stage mode, the text editor pane. */
+.dark {
+	--page: oklch(from var(--sea-green) 0.222 0.026 h);
+	--surface: oklch(from var(--sea-green) 0.285 0.036 h);
+	--surface-dim: oklch(from var(--sea-green) 0.256 0.031 h);
+	--surface-raised: oklch(from var(--sea-green) 0.36 0.046 h);
+	--surface-sunk: oklch(from var(--sea-green) 0.186 0.021 h);
+	--card: var(--surface);
+	--border: oklch(from var(--sea-green) 0.445 0.056 h);
+	--text: oklch(from var(--sea-green) 0.985 0.009 h);
+	--text-muted: oklch(from var(--sea-green) 0.817 0.053 h);
+	--text-faint: oklch(from var(--sea-green) 0.734 0.057 h);
+	--current: var(--amber-glow);
+	--current-fill: oklch(from var(--amber-glow) 0.297 0.05 calc(h + 14));
+	color-scheme: dark;
+}
+
+/* SECTION COLOURS — badges and flow pills take the colour of their section. */
+.kind-edge {
+	--section: var(--ink);
+	--on-section: var(--white);
+}
+.kind-verse {
+	--section: var(--sea-green);
+	--on-section: var(--ink);
+}
+.kind-pre {
+	--section: var(--honey-bronze);
+	--on-section: var(--ink);
+}
+.kind-chorus {
+	--section: var(--amber-glow);
+	--on-section: var(--ink);
+}
+.kind-bridge {
+	--section: var(--deep);
+	--on-section: var(--white);
+}
+
+/* BASE */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--page);
+	color: var(--text);
+	font-family: var(--font-ui);
+	font-size: 14px;
+	-webkit-text-size-adjust: 100%;
+}
+
+h1 {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 1.1;
+}
+
+a {
+	color: var(--select);
+}
+
+/* BUTTONS — at least 44 px high, as touch targets. */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-width: 44px;
+	height: 44px;
+	padding: 0 16px;
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	background: var(--card);
+	color: var(--text);
+	font: 500 14px var(--font-ui);
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover:not(:disabled) {
+	border-color: var(--select, var(--text-muted));
+}
+
+.btn:active:not(:disabled) {
+	background: var(--strip, var(--surface-raised));
+}
+
+.btn:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.btn.primary {
+	padding: 0 22px;
+	border-color: transparent;
+	background: var(--action, var(--current));
+	color: var(--on-action, var(--ink));
+	font-weight: 600;
+}
+
+.btn.square {
+	width: 44px;
+	padding: 0;
+	font-size: 18px;
+}
+
+.btn.on {
+	border-color: var(--select);
+	background: var(--strip);
+	color: var(--select);
+	font-weight: 600;
+}
+
+:focus-visible {
+	outline: 2px solid var(--select, var(--current));
+	outline-offset: 2px;
+}
+
+.label {
+	color: var(--text-muted);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+/* The row at the top of every screen: title on the left, actions on the right. */
+.topbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 16px;
+	min-height: 56px;
+}
+
+.topbar .titles {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.topbar .subtitle {
+	color: var(--text-muted);
+	font-size: 14px;
+}
+
+.topbar .actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
