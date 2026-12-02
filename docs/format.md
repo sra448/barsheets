@@ -109,6 +109,12 @@ The parser only needs to understand root and bass, because those are what transp
 - Problems worth reporting: an unknown chord, a `flow` id with no matching section, a duplicate section id, a row whose bar count differs from the other rows of the section, and a missing `title` or `key`.
 - The parser keeps enough position information to map a cursor position in the text to a bar, so the live preview can outline the bar being edited.
 
+- The parser is forgiving about text that is still being typed: a row may lack its closing `|`, and a note may lack its closing quote.
+
+## Several songs in one file
+
+A line of three or more dashes (`---`) ends one song and starts the next. The app writes such a file for "Export all" and reads it on import; a file with a single song needs no dashes.
+
 ## Open questions
 
 1. **Notes per chord.** A quoted note attaches to the whole bar. In a split bar there is no way yet to attach a hint to one of the chords.

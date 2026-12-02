@@ -7,41 +7,47 @@
 - **Private song data.** Songs are stored in the browser (IndexedDB) and can be exported and imported as files. No songs are committed to this repository. A private database for syncing between devices can come later.
 - **Works offline**, because rehearsal rooms have bad reception: installable as a PWA with a service worker.
 
-## Suggested stack
+## Stack
 
-Nothing here is fixed yet.
-
-- pnpm, Vite, TypeScript
-- A UI framework of the author's choice. The core (parser, transposing, playhead timing) is plain TypeScript with no framework dependency, so the choice only affects the views.
-- Vitest for the core.
+- pnpm, Vite, TypeScript, SvelteKit with Svelte 5, built as a static site (`adapter-static`).
+- The core (parser, transposing, playhead timing) is plain TypeScript with no framework dependency, so Svelte only concerns the views.
+- Music theory comes from the author's own library, copied from [simple-chord-sheet](https://github.com/sra448/simple-chord-sheet) into `src/lib/theory/`. A chord is transposed by the interval between the old and the new tonic, which gives each note the spelling of the target key.
+- Vitest for the theory library and the core.
 - CSS custom properties for the [design tokens](design.md).
+- Fonts are bundled (`@fontsource-variable`), because the app has to work offline.
 
 ## Core modules
 
 These are pure functions and should be written and tested before any UI.
 
-| Module      | Does                                                                                                                                                      |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `parse`     | Text → song (header, sections, bars, flow) plus a list of problems with line numbers. Also maps a text position to a bar.                                 |
-| `chord`     | Splits a chord symbol into root, quality and bass.                                                                                                        |
-| `transpose` | Shifts every root and bass note by N semitones and picks sharp or flat spelling from the target key. Also converts chords to numbers relative to the key. |
-| `timeline`  | Expands the flow and row repeats into the full list of bars with start times, from tempo and time signature. Stage mode's playhead reads from this.       |
-| `serialize` | Song → text, for the tap editor later.                                                                                                                    |
-
-Transposing is small (about 50 lines plus tests). The `tonal` library is an alternative, and the author has an older app whose music-theory code could be reused.
+| Module      | Does                                                                                                                                                         |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `parse`     | Text → song (header, sections, bars, flow) plus a list of problems with line numbers. Also maps a text position to a bar.                                    |
+| `chord`     | Splits a chord symbol into root, quality and bass.                                                                                                           |
+| `key`       | Reads a key, moves it by N semitones with the usual spelling, transposes chords from one key to another, and converts chords to numbers relative to the key. |
+| `timeline`  | Expands the flow and row repeats into the full list of bars. The playhead (position from tempo and time signature, resync, jump) lives here too.             |
+| `highlight` | Text → coloured runs per line, for the text editor.                                                                                                          |
+| `serialize` | Song → text, for the tap editor later. Not written yet.                                                                                                      |
 
 ## Build order
 
-1. `parse` and `chord`, with tests built from the example in the format doc.
-2. Chart view, rendering a hard-coded song text.
-3. Edit as text with live preview and the problem strip.
-4. Storage: song list, save, export and import.
-5. `transpose` and the number toggle.
-6. `timeline` and stage mode, including keyboard and pedal control and the wake lock.
-7. PWA: manifest, service worker, offline.
-8. Edit by tapping.
+1. ✅ `parse` and `chord`, with tests built from the example in the format doc.
+2. ✅ Chart view.
+3. ✅ Edit as text with live preview and the problem strip.
+4. ✅ Storage: song list, save, export and import.
+5. ✅ Transposing and the number toggle.
+6. ✅ `timeline` and stage mode, including keyboard and pedal control and the wake lock.
+7. ✅ PWA: manifest, service worker, offline.
+8. Edit by tapping, with `serialize`.
 
-After step 4 the app is already usable at rehearsal as a static chart.
+## Decisions made while building
+
+- **Numbers** count steps of the key's own scale: major, or natural minor in a minor key. In A minor, Am is 1m, F is 6, G is 7 and E7 is 5⁷. The alternative (numbering a minor key from its relative major, as Nashville charts often do) would make Am a 6m.
+- **Bar count** in the chart header is the number of bars played, following the flow and the row repeats.
+- **Row repeats** are marked on the last bar of the row (`×2`), not on the section, since they belong to one row.
+- **Transposition** is a view setting stored next to the song, not written into its text. The number toggle is a setting of the browser.
+- **Stage mode** shows row repeats written out, so the playhead only ever moves forward within a section. The playhead waits on bar 1 until the first tap. Tempo changes made there are not saved.
+- **Without a tempo** the playhead cannot run by itself; tapping moves it one bar on.
 
 ## Getting chords into the app
 

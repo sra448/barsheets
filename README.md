@@ -1,54 +1,43 @@
-# sv
+# Barsheets
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Chord charts for the stage: a whole song on one screen, bar by bar, made for a tablet on the keyboard's music stand.
 
-## Creating a project
+A song is a plain-text file in the [barsheet format](docs/format.md). Every view is rendered from that text.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## What it does
 
-```sh
-# create a new project
-npx sv create my-app
-```
+- **Chart view** — the whole song on one screen: each section once, four bars per line, and a flow strip that says in which order the sections are played. If the song does not fit, the bars shrink before anything scrolls.
+- **Transposing and numbers** — move the chart to another key, or show the chords as steps of the key (1, 4, 5).
+- **Stage mode** — dark and large. A playhead follows tempo and flow from bar to bar; tap (or press space) on beat 1 to resync it with the band. The arrow keys jump between sections, so a Bluetooth page-turner pedal works too. The screen stays awake.
+- **Edit as text** — a text editor with syntax colouring, a live preview that outlines the bar under the cursor, and the parser's problems shown under the text.
+- **Song list** — search, new barsheet, import and export as `.txt` files.
+- **Offline** — after the first visit the app works without a connection and can be added to the home screen.
 
-To recreate this project with the same configuration:
+Songs are stored in the browser (IndexedDB). They stay on the device they were entered on and are not synced anywhere; use export and import to move them. No songs are part of this repository.
 
-```sh
-# recreate this project
-pnpm dlx sv@1.7.1 create --template minimal --types ts --add prettier eslint vitest="usages:unit" sveltekit-adapter="adapter:static" ai-tools="ide:claude-code+delivery:plugin+optInSkills:svelte-mcp-feedback" --install pnpm .
-```
+## How it is built
 
-## Adding features
+SvelteKit and Svelte 5, built as a fully static site, with pnpm.
 
-Add features to your project with `sv add`:
+- `src/lib/theory/` — the music-theory library (pitch → interval → scale → chord → progression), copied unchanged from [simple-chord-sheet](https://github.com/sra448/simple-chord-sheet).
+- `src/lib/core/` — the barsheet core, plain TypeScript without any framework: `parse` (text → song plus problems), `chord` (chord symbols), `key` (keys, transposing, numbers), `timeline` (flow and repeats written out, and the playhead), `highlight` (syntax colouring), `sections` (section colours), `files` (import and export).
+- `src/lib/songs.svelte.ts` — the IndexedDB-backed song store.
+- `src/lib/ui/` — the chart, bar, section and editor components.
+- `src/routes/` — the song list (`/`), the chart (`/song/[id]`), the editor (`/song/[id]/edit`) and stage mode (`/song/[id]/play`).
+- `src/service-worker/` — caches the built app so it runs offline.
+- `src/app.css` — the [design tokens](docs/design.md).
 
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
+The specification lives in [`docs/`](docs/): the [plan](docs/plan.md), the [text format](docs/format.md), the [screens](docs/screens.md) with their sketches, and the [design tokens](docs/design.md).
 
 ## Developing
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+pnpm install
+pnpm dev        # start the dev server
+pnpm test       # unit tests for the theory library and the core
+pnpm check      # type-check
+pnpm lint       # prettier + eslint
+pnpm build      # static build into ./build
 ```
 
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
+The build is a static site with `404.html` as the app shell for song URLs, the way GitHub Pages serves it. Set `BASE_PATH` (for example `/barsheets`) when the site is not served from the root.
