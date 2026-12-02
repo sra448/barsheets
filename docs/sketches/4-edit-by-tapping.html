@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Barsheets sketch: Edit by tapping</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<div style="width: 1180px; height: 820px; box-sizing: border-box; padding: 28px 36px; display: flex; flex-direction: column; gap: 16px; background: #F4FCFB; color: #0F2E2B; font-family: Inter, system-ui, sans-serif">
+<div style="display: flex; justify-content: space-between; align-items: center; height: 56px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; line-height: 1.1">Example Song</h1>
+<div style="font-size: 14px; color: #47635F">Editing · Key Am · 92 bpm · 4/4</div>
+</div>
+<div style="display: flex; gap: 8px; align-items: center">
+<button style="height: 44px; padding: 0 16px; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff; font-size: 14px; font-weight: 500; color: #0F2E2B">Undo</button>
+<button style="height: 44px; padding: 0 16px; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff; font-size: 14px; font-weight: 500; color: #0F2E2B">Edit as text</button>
+<button style="height: 44px; padding: 0 22px; border: none; border-radius: 8px; background: #ff9f1c; font-size: 14px; font-weight: 600; color: #0F2E2B">Done</button>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 14px; border-radius: 10px; background: #cbf3f0">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #47635F">Flow</div>
+<div style="display: flex; gap: 6px">
+<button style="min-width: 34px; height: 34px; padding: 0 6px; border: none; border-radius: 6px; background: #0F2E2B; color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px">I</button>
+<button style="min-width: 34px; height: 34px; padding: 0 6px; border: none; border-radius: 6px; background: #2ec4b6; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px">V</button>
+<button style="min-width: 34px; height: 34px; padding: 0 6px; border: none; border-radius: 6px; background: #2ec4b6; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px">V</button>
+<button style="min-width: 34px; height: 34px; padding: 0 6px; border: none; border-radius: 6px; background: #ffbf69; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px">P</button>
+<button style="min-width: 34px; height: 34px; padding: 0 6px; border: none; border-radius: 6px; background: #ff9f1c; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px">C</button>
+<button style="min-width: 34px; height: 34px; padding: 0 6px; border: none; border-radius: 6px; background: #2ec4b6; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px">V</button>
+<button style="min-width: 34px; height: 34px; padding: 0 6px; border: none; border-radius: 6px; background: #ffbf69; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px">P</button>
+<button style="min-width: 34px; height: 34px; padding: 0 6px; border: none; border-radius: 6px; background: #ff9f1c; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px">C</button>
+<button style="min-width: 34px; height: 34px; padding: 0 6px; border: none; border-radius: 6px; background: #0E7C72; color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px">B</button>
+<button style="min-width: 34px; height: 34px; padding: 0 6px; border: none; border-radius: 6px; background: #ff9f1c; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px">C</button>
+<button style="min-width: 34px; height: 34px; padding: 0 6px; border: none; border-radius: 6px; background: #ff9f1c; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px">C</button>
+<button style="min-width: 34px; height: 34px; padding: 0 6px; border: none; border-radius: 6px; background: #0F2E2B; color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px">O</button>
+<button aria-label="Add a section to the flow" style="width: 34px; height: 34px; border: 1px dashed #47635F; border-radius: 6px; background: transparent; color: #0F2E2B; font-size: 18px">+</button>
+</div>
+<div style="margin-left: auto; font-size: 13px; color: #47635F">Drag to reorder · tap to remove or repeat</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px; height: 24px">
+<div style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #ffbf69; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px">P</div>
+<div style="font-weight: 600; font-size: 15px">Pre-chorus</div>
+<div style="font-size: 13px; font-style: italic; color: #47635F">“And I know…”</div>
+<div style="margin-left: auto; font-size: 13px; font-weight: 500; color: #0E7C72">Rename · Duplicate · Delete</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px">
+<div style="height: 64px; box-sizing: border-box; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.15"><span>F</span><span>G/F</span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 64px; box-sizing: border-box; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.15"><span>Em7</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 64px; box-sizing: border-box; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.15"><span>Dm7</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 64px; box-sizing: border-box; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.15"><span>Esus4</span><span>E7</span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<button aria-label="Add a bar" style="height: 64px; border: 1px dashed #47635F; border-radius: 8px; background: transparent; color: #0F2E2B; font-size: 22px">+</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px; height: 24px">
+<div style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #ff9f1c; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px">C</div>
+<div style="font-weight: 600; font-size: 15px">Chorus</div>
+<div style="font-size: 13px; font-style: italic; color: #47635F">“Carry me over…”</div>
+<div style="margin-left: auto; font-size: 13px; font-weight: 500; color: #0E7C72">Rename · Duplicate · Delete</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px">
+<div style="height: 64px; box-sizing: border-box; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.15"><span>C</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2">top: E</div>
+</div>
+<div style="height: 64px; box-sizing: border-box; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.15"><span>G/B</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 64px; box-sizing: border-box; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.15"><span>Am</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 64px; box-sizing: border-box; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; border: 2px solid #0E7C72; border-radius: 8px; background: #cbf3f0">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.15; color: #0E7C72">Am/G</div>
+</div>
+<div style="height: 64px; box-sizing: border-box; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.15"><span>F</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 64px; box-sizing: border-box; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.15"><span>C/E</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 64px; box-sizing: border-box; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.15"><span>Dm7</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 64px; box-sizing: border-box; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.15"><span>G</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2">stop on 4</div>
+</div>
+</div>
+</div>
+<button style="height: 44px; border: 1px dashed #47635F; border-radius: 8px; background: transparent; color: #0F2E2B; font-size: 14px; font-weight: 500">+ New section</button>
+</div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid #B5DDD9; border-radius: 14px; background: #ffffff">
+<div style="display: flex; align-items: center; gap: 14px; height: 48px">
+<div style="font-size: 13px; color: #47635F">Chorus · bar 4</div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; color: #0E7C72">Am/G</div>
+<div style="display: flex; gap: 8px; margin-left: auto">
+<button style="height: 44px; padding: 0 14px; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff; color: #0F2E2B; font-size: 14px; font-weight: 500">Split bar</button>
+<button style="height: 44px; padding: 0 14px; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff; color: #0F2E2B; font-size: 14px; font-weight: 500">% Same as before</button>
+<button style="height: 44px; padding: 0 14px; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff; color: #0F2E2B; font-size: 14px; font-weight: 500">Add note</button>
+<button style="height: 44px; padding: 0 14px; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff; color: #0F2E2B; font-size: 14px; font-weight: 500">Delete bar</button>
+<button style="height: 44px; padding: 0 18px; border: none; border-radius: 8px; background: #0F2E2B; color: #ffffff; font-size: 14px; font-weight: 600">Next bar</button>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 6px">
+<div style="width: 64px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #47635F">Root</div>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">C</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">D</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">E</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">F</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">G</button>
+<button aria-pressed="true" style="flex: 1 1 0; height: 48px; border: 2px solid #ff9f1c; border-radius: 8px; background: #ff9f1c; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">A</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">B</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">♯</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">♭</button>
+</div>
+<div style="display: flex; align-items: center; gap: 6px">
+<div style="width: 64px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #47635F">Type</div>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">maj</button>
+<button aria-pressed="true" style="flex: 1 1 0; height: 48px; border: 2px solid #ff9f1c; border-radius: 8px; background: #ff9f1c; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">m</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">7</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">maj7</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">m7</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">sus4</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">dim</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">add9</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">more</button>
+</div>
+<div style="display: flex; align-items: center; gap: 6px">
+<div style="width: 64px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #47635F">Bass</div>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">root</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">C</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">D</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">E</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">F</button>
+<button aria-pressed="true" style="flex: 1 1 0; height: 48px; border: 2px solid #ff9f1c; border-radius: 8px; background: #ff9f1c; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 17px">G</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">A</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">B</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">♯</button>
+<button style="flex: 1 1 0; height: 48px; border: 1px solid #B5DDD9; border-radius: 8px; background: #F4FCFB; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 17px">♭</button>
+</div>
+</div>
+</div>
+</body>
+</html>

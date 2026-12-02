@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Barsheets sketch: Edit as text</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit;cursor:pointer}
+.ln{display:flex;height:24px;align-items:center;white-space:pre}
+.no{width:34px;flex-shrink:0;color:#7FB5AF;text-align:right;padding-right:14px}
+</style>
+</head>
+<body>
+<div style="width: 1180px; height: 820px; box-sizing: border-box; padding: 28px 36px; display: flex; flex-direction: column; gap: 18px; background: #F4FCFB; color: #0F2E2B; font-family: Inter, system-ui, sans-serif">
+<div style="display: flex; justify-content: space-between; align-items: center; height: 56px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; line-height: 1.1">Example Song</h1>
+<div style="font-size: 14px; color: #47635F">Editing · saved locally a moment ago</div>
+</div>
+<div style="display: flex; gap: 8px; align-items: center">
+<button style="height: 44px; padding: 0 16px; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff; font-size: 14px; font-weight: 500; color: #0F2E2B">Paste chart</button>
+<button style="height: 44px; padding: 0 16px; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff; font-size: 14px; font-weight: 500; color: #0F2E2B">Export .txt</button>
+<button style="height: 44px; padding: 0 22px; border: none; border-radius: 8px; background: #ff9f1c; font-size: 14px; font-weight: 600; color: #0F2E2B">Done</button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 500px minmax(0, 1fr); gap: 24px; flex-grow: 1; min-height: 0">
+<div style="display: flex; flex-direction: column; border-radius: 12px; background: #0B1F1D; color: #F4FCFB; overflow: hidden">
+<div style="flex-grow: 1; padding: 16px 12px; font-family: 'JetBrains Mono', monospace; font-size: 13.5px">
+<div class="ln"><span class="no">1</span><span style="color: #2ec4b6">title:</span> Example Song</div>
+<div class="ln"><span class="no">2</span><span style="color: #2ec4b6">key:</span> Am  <span style="color: #2ec4b6">tempo:</span> 92  <span style="color: #2ec4b6">time:</span> 4/4</div>
+<div class="ln"><span class="no">3</span><span style="color: #2ec4b6">flow:</span> I V V P C V P C B C C O</div>
+<div class="ln"><span class="no">4</span></div>
+<div class="ln"><span class="no">5</span><span style="color: #ff9f1c; font-weight: 600">[I] Intro</span></div>
+<div class="ln"><span class="no">6</span>| Am <span style="color: #ffbf69">"RH riff"</span> | % | F | E7 <span style="color: #ffbf69">"top: G#"</span> |</div>
+<div class="ln"><span class="no">7</span></div>
+<div class="ln"><span class="no">8</span><span style="color: #ff9f1c; font-weight: 600">[V] Verse</span><span style="color: #7FB5AF; font-style: italic"> &gt; Late train, empty…</span></div>
+<div class="ln"><span class="no">9</span>| Am <span style="color: #ffbf69">"pads only"</span> | F | C | G/B |</div>
+<div class="ln"><span class="no">10</span>| Am | F | Dm7 | E7 <span style="color: #ffbf69">"build"</span> |</div>
+<div class="ln"><span class="no">11</span></div>
+<div class="ln"><span class="no">12</span><span style="color: #ff9f1c; font-weight: 600">[P] Pre-chorus</span><span style="color: #7FB5AF; font-style: italic"> &gt; And I know…</span></div>
+<div class="ln" style="background: #12302D; border-radius: 4px"><span class="no" style="color: #F4FCFB">13</span>| F G/F | Em7 | Dm7 | Esus4 E7<span style="display: inline-block; width: 2px; height: 17px; margin-left: 1px; background: #2ec4b6"></span> |</div>
+<div class="ln"><span class="no">14</span></div>
+<div class="ln"><span class="no">15</span><span style="color: #ff9f1c; font-weight: 600">[C] Chorus</span><span style="color: #7FB5AF; font-style: italic"> &gt; Carry me over…</span></div>
+<div class="ln"><span class="no">16</span>| C <span style="color: #ffbf69">"top: E"</span> | G/B | Am | Am/G |</div>
+<div class="ln"><span class="no">17</span>| F | C/E | Dm7 | G <span style="color: #ffbf69">"stop on 4"</span> | <span style="text-decoration: underline wavy #FCA5A5">Gx</span> |</div>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: #12302D; color: #FCA5A5; font-size: 13px">
+<span style="font-weight: 600">Line 17</span><span style="color: #F4FCFB">5 bars in this row, and “Gx” is not a chord I know</span>
+</div>
+<div style="display: flex; gap: 18px; white-space: nowrap; padding: 10px 16px; background: #071615; color: #7FB5AF; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+<span>| bar</span><span>% repeat</span><span>"note"</span><span>[X] section</span><span>&gt; cue</span><span>x2 row</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 20px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #47635F">Live preview</div>
+<div style="font-size: 13px; color: #47635F">The bar under your cursor is outlined</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px; height: 24px">
+<div style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #0F2E2B; color: #ffffff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px">I</div>
+<div style="font-weight: 600; font-size: 15px">Intro</div>
+<div style="font-size: 13px; font-style: italic; color: #47635F"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>Am</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2">RH riff</div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>%</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>F</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>E7</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2">top: G♯</div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px; height: 24px">
+<div style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #2ec4b6; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px">V</div>
+<div style="font-weight: 600; font-size: 15px">Verse</div>
+<div style="font-size: 13px; font-style: italic; color: #47635F">“Late train, empty…”</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>Am</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2">pads only</div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>F</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>C</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>G/B</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>Am</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>F</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>Dm7</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>E7</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2">build</div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px; height: 24px">
+<div style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #ffbf69; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px">P</div>
+<div style="font-weight: 600; font-size: 15px">Pre-chorus</div>
+<div style="font-size: 13px; font-style: italic; color: #47635F">“And I know…”</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>F</span><span>G/F</span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>Em7</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>Dm7</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 2px solid #0E7C72; border-radius: 8px; background: #cbf3f0">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>Esus4</span><span>E7</span></div>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 10px; height: 24px">
+<div style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #ff9f1c; color: #0F2E2B; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px">C</div>
+<div style="font-weight: 600; font-size: 15px">Chorus</div>
+<div style="font-size: 13px; font-style: italic; color: #47635F">“Carry me over…”</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>C</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2">top: E</div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>G/B</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>Am</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>Am/G</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>F</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>C/E</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>Dm7</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2"></div>
+</div>
+<div style="height: 56px; box-sizing: border-box; padding: 6px 12px; display: flex; flex-direction: column; justify-content: center; border: 1px solid #B5DDD9; border-radius: 8px; background: #ffffff">
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 21px; line-height: 1.15"><span>G</span><span></span></div>
+<div style="font-size: 11px; color: #47635F; line-height: 1.2">stop on 4</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

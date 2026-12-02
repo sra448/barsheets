@@ -1,8 +1,12 @@
 # Screens
 
-There are four screens. Sketches of all of them are on the design canvas linked in the README. The main target is a tablet in landscape (about 1180 × 820) on the keyboard's music stand, plus a desktop browser for entering songs.
+There are four screens. Each has a sketch in [`sketches/`](sketches/): a PNG to look at, and a static HTML file with the exact markup, sizes and colours to build from. The main target is a tablet in landscape (about 1180 × 820) on the keyboard's music stand, plus a desktop browser for entering songs.
 
 ## 1. Chart view
+
+![Chart view sketch](sketches/1-chart-view.png)
+
+Markup: [sketches/1-chart-view.html](sketches/1-chart-view.html)
 
 The whole song on one screen. This is the default view of a song.
 
@@ -14,6 +18,10 @@ The whole song on one screen. This is the default view of a song.
 The aim is no scrolling. If a song does not fit, the bars shrink first; scrolling is the fallback.
 
 ## 2. Stage mode
+
+![Stage mode sketch](sketches/2-stage-mode.png)
+
+Markup: [sketches/2-stage-mode.html](sketches/2-stage-mode.html)
 
 For playing. Dark, large, and readable from a metre away.
 
@@ -33,6 +41,10 @@ For playing. Dark, large, and readable from a metre away.
 
 ## 3. Edit as text
 
+![Edit as text sketch](sketches/3-edit-as-text.png)
+
+Markup: [sketches/3-edit-as-text.html](sketches/3-edit-as-text.html)
+
 The main way to enter a song, made for a PC keyboard.
 
 - **Left:** a text editor with the song in the [text format](format.md), with line numbers and light syntax colouring (header names, section lines, notes).
@@ -44,6 +56,10 @@ The main way to enter a song, made for a PC keyboard.
 Saving is automatic.
 
 ## 4. Edit by tapping (later)
+
+![Edit by tapping sketch](sketches/4-edit-by-tapping.png)
+
+Markup: [sketches/4-edit-by-tapping.html](sketches/4-edit-by-tapping.html)
 
 For fixing a chart on the tablet at rehearsal. Not part of the first version.
 

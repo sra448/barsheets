@@ -17,7 +17,17 @@ A *barsheet* is a song written as a grid of bars instead of lyrics with chords o
 - [docs/design.md](docs/design.md): colours, type, and layout tokens
 - [docs/plan.md](docs/plan.md): tech stack and build order
 
-Design sketches of all four screens: https://claude.ai/artifact/JgxtQfXriS3JzSVfi4Hs7R (private to the author).
+## Sketches
+
+| Chart view | Stage mode |
+|---|---|
+| ![Chart view](docs/sketches/1-chart-view.png) | ![Stage mode](docs/sketches/2-stage-mode.png) |
+
+| Edit as text | Edit by tapping |
+|---|---|
+| ![Edit as text](docs/sketches/3-edit-as-text.png) | ![Edit by tapping](docs/sketches/4-edit-by-tapping.png) |
+
+The same sketches as static HTML are in [docs/sketches/](docs/sketches/). The song in them is invented. The editable originals are on a design canvas: https://claude.ai/artifact/JgxtQfXriS3JzSVfi4Hs7R (private to the author).
 
 ## Status
 
