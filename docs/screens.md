@@ -1,0 +1,59 @@
+# Screens
+
+There are four screens. Sketches of all of them are on the design canvas linked in the README. The main target is a tablet in landscape (about 1180 × 820) on the keyboard's music stand, plus a desktop browser for entering songs.
+
+## 1. Chart view
+
+The whole song on one screen. This is the default view of a song.
+
+- **Header:** title; key, tempo, time signature and bar count; transpose down / current key / transpose up; a toggle between letter chords and numbers; Edit; Play (opens stage mode).
+- **Flow strip:** one pill per step of the flow, coloured by section.
+- **Sections:** each section once, in two columns. A section has a coloured id badge, its name, the lyric cue, and a repeat marker (`×2`) when its rows repeat.
+- **Bars:** four per line. A bar shows its chord in large type; a split bar shows its chords spread across the cell; the note sits below in small type. `%` is shown as written.
+
+The aim is no scrolling. If a song does not fit, the bars shrink first; scrolling is the fallback.
+
+## 2. Stage mode
+
+For playing. Dark, large, and readable from a metre away.
+
+- **Top:** title; current section and bar ("Chorus 1 · bar 3 of 8"); tempo with slower / faster buttons; Exit.
+- **Flow strip:** full width. Played steps are dimmed, the current step is highlighted.
+- **Current section:** its bars at large size, four per line. The current bar is highlighted and shows beat dots; bars already played are dimmed.
+- **Next:** the following section as one compact row of bars.
+- **Controls:** Previous section, Tap on beat 1 to resync, Next section.
+
+### The playhead
+
+- With `tempo` and `time`, each bar has a known length. A timer advances the highlight bar by bar and follows the flow from section to section.
+- A band does not play to a click, so the playhead drifts. Resyncing must be one action: tapping the resync button (or pressing space) sets the playhead to beat 1 of the nearest bar.
+- Left and right arrow keys jump to the previous and next section. A Bluetooth page-turner pedal sends exactly these keys, so it works without extra code.
+- Tapping a step in the flow strip jumps there.
+- The screen must stay awake while stage mode is open (Screen Wake Lock API).
+
+## 3. Edit as text
+
+The main way to enter a song, made for a PC keyboard.
+
+- **Left:** a text editor with the song in the [text format](format.md), with line numbers and light syntax colouring (header names, section lines, notes).
+- **Right:** a live preview that renders the chart as you type. The bar under the text cursor is outlined.
+- **Problems:** a strip under the editor shows the first problem the parser found, with its line number. The line is underlined in the text.
+- **Legend:** one line reminding of the syntax.
+- **Header buttons:** Paste chart (replace the text from the clipboard), Export .txt, Done.
+
+Saving is automatic.
+
+## 4. Edit by tapping (later)
+
+For fixing a chart on the tablet at rehearsal. Not part of the first version.
+
+- Tap a bar to select it. A keypad at the bottom sets root, chord type, and bass note.
+- Buttons: Split bar, Same as before (`%`), Add note, Delete bar, Next bar.
+- The flow strip becomes editable: drag to reorder, tap to remove or repeat, `+` to add.
+- Sections can be renamed, duplicated, deleted, and added.
+
+Every change made here is written back to the text, so the text stays the single source of truth.
+
+## Song list
+
+Not sketched yet. It needs: a list of songs with title and key, search, New barsheet, and import / export of all songs as files for backup.
