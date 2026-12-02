@@ -1,34 +1,54 @@
-# Barsheets
+# sv
 
-A personal web app for chord charts, built for a keyboard player in a band.
+Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
 
-A *barsheet* is a song written as a grid of bars instead of lyrics with chords on top. Each section (verse, chorus, bridge) is written once, and a flow line says in which order the sections are played. Most songs then fit on one tablet screen.
+## Creating a project
 
-## Why
+If you're seeing this, you've probably already done this step. Congrats!
 
-- Chord sites show lyrics with chords above them, repeated for every verse. That takes a lot of space and is made for guitar.
-- A band keyboardist mostly needs: which chord, in which bar, with which voicing, and where the stops are.
-- Song data stays private (local storage or a private database). No songs are stored in this repository.
+```sh
+# create a new project
+npx sv create my-app
+```
 
-## Docs
+To recreate this project with the same configuration:
 
-- [docs/format.md](docs/format.md): the plain-text song format
-- [docs/screens.md](docs/screens.md): the screens and how they behave
-- [docs/design.md](docs/design.md): colours, type, and layout tokens
-- [docs/plan.md](docs/plan.md): tech stack and build order
+```sh
+# recreate this project
+pnpm dlx sv@1.7.1 create --template minimal --types ts --add prettier eslint vitest="usages:unit" sveltekit-adapter="adapter:static" ai-tools="ide:claude-code+delivery:plugin+optInSkills:svelte-mcp-feedback" --install pnpm .
+```
 
-## Sketches
+## Adding features
 
-| Chart view | Stage mode |
-|---|---|
-| ![Chart view](docs/sketches/1-chart-view.png) | ![Stage mode](docs/sketches/2-stage-mode.png) |
+Add features to your project with `sv add`:
 
-| Edit as text | Edit by tapping |
-|---|---|
-| ![Edit as text](docs/sketches/3-edit-as-text.png) | ![Edit by tapping](docs/sketches/4-edit-by-tapping.png) |
+```sh
+npx sv add
+```
 
-The same sketches as static HTML are in [docs/sketches/](docs/sketches/). The song in them is invented. The editable originals are on a design canvas: https://claude.ai/artifact/JgxtQfXriS3JzSVfi4Hs7R (private to the author).
+For example, to add Tailwind CSS:
 
-## Status
+```sh
+npx sv add tailwindcss
+```
 
-Planning. No code yet.
+## Developing
+
+Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+
+```sh
+npm run dev
+
+# or start the server and open the app in a new browser tab
+npm run dev -- --open
+```
+
+## Building
+
+To create a production version of your app:
+
+```sh
+npm run build
+```
+
+You can preview the production build with `npm run preview`.

@@ -20,13 +20,13 @@ Nothing here is fixed yet.
 
 These are pure functions and should be written and tested before any UI.
 
-| Module | Does |
-|---|---|
-| `parse` | Text → song (header, sections, bars, flow) plus a list of problems with line numbers. Also maps a text position to a bar. |
-| `chord` | Splits a chord symbol into root, quality and bass. |
+| Module      | Does                                                                                                                                                      |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `parse`     | Text → song (header, sections, bars, flow) plus a list of problems with line numbers. Also maps a text position to a bar.                                 |
+| `chord`     | Splits a chord symbol into root, quality and bass.                                                                                                        |
 | `transpose` | Shifts every root and bass note by N semitones and picks sharp or flat spelling from the target key. Also converts chords to numbers relative to the key. |
-| `timeline` | Expands the flow and row repeats into the full list of bars with start times, from tempo and time signature. Stage mode's playhead reads from this. |
-| `serialize` | Song → text, for the tap editor later. |
+| `timeline`  | Expands the flow and row repeats into the full list of bars with start times, from tempo and time signature. Stage mode's playhead reads from this.       |
+| `serialize` | Song → text, for the tap editor later.                                                                                                                    |
 
 Transposing is small (about 50 lines plus tests). The `tonal` library is an alternative, and the author has an older app whose music-theory code could be reused.
 

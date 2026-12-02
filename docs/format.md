@@ -43,13 +43,13 @@ A file has two parts: a header, then one or more sections. Blank lines are ignor
 
 Header lines are `name: value` pairs. Several pairs may share a line, separated by two or more spaces.
 
-| Name | Required | Meaning | Example |
-|---|---|---|---|
-| `title` | yes | Song title | `title: Example Song` |
-| `key` | yes | Key the chart is written in. A trailing `m` means minor. | `key: Am`, `key: Bb` |
-| `tempo` | no | Beats per minute. Needed for the playhead in stage mode. | `tempo: 92` |
-| `time` | no | Time signature. Defaults to `4/4`. | `time: 3/4` |
-| `flow` | no | Order in which sections are played, as section ids separated by spaces. Defaults to each section once, in file order. | `flow: I V V C` |
+| Name    | Required | Meaning                                                                                                               | Example               |
+| ------- | -------- | --------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| `title` | yes      | Song title                                                                                                            | `title: Example Song` |
+| `key`   | yes      | Key the chart is written in. A trailing `m` means minor.                                                              | `key: Am`, `key: Bb`  |
+| `tempo` | no       | Beats per minute. Needed for the playhead in stage mode.                                                              | `tempo: 92`           |
+| `time`  | no       | Time signature. Defaults to `4/4`.                                                                                    | `time: 3/4`           |
+| `flow`  | no       | Order in which sections are played, as section ids separated by spaces. Defaults to each section once, in file order. | `flow: I V V C`       |
 
 Unknown header names are kept and ignored, so the format can grow.
 
@@ -80,13 +80,13 @@ A bar row starts and ends with `|`, and `|` separates the bars.
 
 ### Inside a bar
 
-| Content | Meaning | Example |
-|---|---|---|
-| One chord | The chord lasts the whole bar. | `Am` |
-| Two or more chords, separated by spaces | The bar is split evenly between them. | `F G/F` |
-| `%` | Same as the previous bar. | `%` |
-| A quoted string | A free-text note for the bar: voicing hints, stops, dynamics, who plays what. | `"top: E"`, `"stop on 4"` |
-| Nothing | A bar of rest. | two bar lines with only spaces between them |
+| Content                                 | Meaning                                                                       | Example                                     |
+| --------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------- |
+| One chord                               | The chord lasts the whole bar.                                                | `Am`                                        |
+| Two or more chords, separated by spaces | The bar is split evenly between them.                                         | `F G/F`                                     |
+| `%`                                     | Same as the previous bar.                                                     | `%`                                         |
+| A quoted string                         | A free-text note for the bar: voicing hints, stops, dynamics, who plays what. | `"top: E"`, `"stop on 4"`                   |
+| Nothing                                 | A bar of rest.                                                                | two bar lines with only spaces between them |
 
 ### Chords
 
