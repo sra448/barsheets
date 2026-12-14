@@ -85,6 +85,11 @@ export function chordFunction(chord: ChordSymbol, key: Key): HarmonicFunction | 
 	return role?.function;
 }
 
+/** The function of the key's own chord on a step of its scale (1 to 7). */
+export function stepFunction(step: number, key: Key): HarmonicFunction {
+	return key.minor ? MINOR[step][0].function : MAJOR[step].function;
+}
+
 // CHORDS FROM OUTSIDE THE KEY
 
 // Roots that are no step of the key, where a chord built on them is usually borrowed from the

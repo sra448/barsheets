@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parseChord } from './chord.js';
-import { chordFunction, chordRole } from './function.js';
+import { chordFunction, chordRole, stepFunction } from './function.js';
 import { parseKey } from './key.js';
 
 const fn = (chord: string, key: string) => chordFunction(parseChord(chord)!, parseKey(key)!);
@@ -89,5 +89,15 @@ describe('chordRole', () => {
 	it('has nothing to say about the rest', () => {
 		expect(role('F#', 'C')).toBeUndefined();
 		expect(role('C#m', 'Am')).toBeUndefined();
+	});
+});
+
+describe('stepFunction', () => {
+	const steps = (minor: boolean) =>
+		[1, 2, 3, 4, 5, 6, 7].map((step) => stepFunction(step, { tonic: 'C', minor })[0]).join('');
+
+	it('gives the function of the chord on each step', () => {
+		expect(steps(false)).toBe('tstsdtd');
+		expect(steps(true)).toBe('tstsdsd');
 	});
 });

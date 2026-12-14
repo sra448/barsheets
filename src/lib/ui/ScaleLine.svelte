@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { stepFunction } from '#lib/core/function.js';
 	import { formatKey, type Key, keyScale } from '#lib/core/key.js';
 	import { format } from '#lib/theory/index.js';
 
@@ -7,12 +8,13 @@
 	const notes = $derived(keyScale(key).map(format));
 </script>
 
-<!-- The notes of the key, each under its step: what to play, and what the numbers stand for. -->
+<!-- The notes of the key, each under its step: what to play, and what the numbers stand for.
+     A step carries the line of the chord the key builds on it. -->
 <div class="scale">
 	<div class="label">{formatKey({ ...key, minor: false })} {key.minor ? 'minor' : 'major'}</div>
 	<ol>
 		{#each notes as note, i (i)}
-			<li><span class="step">{i + 1}</span>{note}</li>
+			<li><span class={['step', stepFunction(i + 1, key)]}>{i + 1}</span>{note}</li>
 		{/each}
 	</ol>
 	<!-- What the lines under the chords mean. -->
@@ -70,12 +72,15 @@
 	ol li {
 		display: flex;
 		align-items: baseline;
-		gap: 5px;
+		gap: 3px;
 		font: 600 23px var(--font-display);
 	}
 
+	/* The same highlighter stroke as under the chords, a little wider than the digit. */
 	.step {
-		font: 500 15px var(--font-ui);
-		opacity: 0.75;
+		padding: 0 5px;
+		background: linear-gradient(transparent 52%, var(--function) 52% 92%, transparent 92%);
+		color: var(--text);
+		font: 600 20px var(--font-ui);
 	}
 </style>

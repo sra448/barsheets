@@ -21,7 +21,7 @@ At the bottom, less prominent than the chart, a line shows the scale of the key:
 
 **Chord card:** tapping a chord opens a card with its name in words beside the symbol (`Esus`, "E suspended fourth"), since the chart writes chords short, and with its notes, from the root up, each with its step in the chord (`E A B` / `1 4 5` for Esus4), and a keyboard with those keys marked. The bass of a slash chord is shown below the chord in another colour. The card shows the chord in the key the chart is shown in. It closes with its button, a tap beside it, or Escape. A quality the app does not understand gets a card that says so.
 
-**Functions**: the chart view always draws a bold coloured line at the foot of each chord, overlapping the letters like a highlighter, for what it does in the key: home (tonic), away (subdominant) or tension (dominant). A chord from outside the key that still does one of the three jobs gets a thinner, paler line in that job's colour; one that does not gets no line. A `%` bar gets the line of the bar it repeats. The scale line carries the legend. The editor's preview and stage mode do not mark functions.
+**Functions**: the chart view always draws a bold coloured line at the foot of each chord, overlapping the letters like a highlighter, for what it does in the key: home (tonic), away (subdominant) or tension (dominant). A chord from outside the key that still does one of the three jobs gets a thinner, paler line in that job's colour; one that does not gets no line. A `%` bar gets the line of the bar it repeats. The scale line carries the legend, and each step number in it has the line of the chord the key builds on that step. The editor's preview and stage mode do not mark functions.
 
 ## 2. Stage mode
 
