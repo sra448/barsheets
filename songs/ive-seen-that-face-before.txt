@@ -1,0 +1,25 @@
+title: I've Seen That Face Before (Libertango)
+artist: Grace Jones
+key: Am  tempo: 133  time: 4/4
+flow: I V C V C S C O
+
+[I] Intro > accordion theme
+| Am | % | % | % |
+| Dm | % | E7 | % |
+
+[V] Verse > Strange, I've seen that face…
+| Am | % | % | % |
+| Dm | % | Am | % |
+| B7 | E7 | Am | % |
+
+[C] Chorus > Dance in bars and restaurants…
+| F | G | C | Am |
+| Dm | E7 | Am | % |
+
+[S] Spoken > Tu cherches quoi…
+| Am | % | % | % |
+| Dm | % | E7 | % |
+
+[O] Outro > accordion theme, fade
+| Am | % | % | % |
+| Dm | % | E7 | % |
