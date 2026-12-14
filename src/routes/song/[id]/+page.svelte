@@ -77,10 +77,7 @@
 					<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6" /></svg>
 					Songs
 				</a>
-				<div class="titles">
-					<h1>{song.title ?? 'Untitled'}</h1>
-					<div class="subtitle">{facts}</div>
-				</div>
+				<h1>{song.title ?? 'Untitled'}</h1>
 			</div>
 			<div class="actions">
 				{#if shown}
@@ -136,9 +133,7 @@
 			</div>
 		</header>
 
-		{#if song.flow.length > 0}
-			<FlowPills {song} />
-		{/if}
+		<FlowPills {song} {facts} />
 
 		<main bind:this={sheet} bind:clientWidth={width} bind:clientHeight={height}>
 			{#if song.sections.length > 0}
@@ -175,6 +170,13 @@
 		align-items: center;
 		gap: 16px;
 		min-width: 0;
+	}
+
+	h1 {
+		overflow: hidden;
+		font-size: clamp(28px, 3.6vw, 40px);
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 
 	.back {

@@ -10,8 +10,8 @@ Markup: [sketches/1-chart-view.html](sketches/1-chart-view.html)
 
 The whole song on one screen. This is the default view of a song.
 
-- **Header:** title; key, tempo, time signature and bar count; transpose down / current key / transpose up; a toggle between letter chords and numbers; Edit; Play (opens stage mode).
-- **Flow strip:** one pill per step of the flow, coloured by section.
+- **Header:** a button back to the song list; the title, large; transpose down / current key / transpose up; a toggle between letter chords and numbers; Edit; Play (opens stage mode).
+- **Flow strip:** one pill per step of the flow, coloured by section. At its far end: key, tempo, time signature and bar count.
 - **Sections:** each section once, in two columns. A section has a coloured id badge, its name, the lyric cue, and a repeat marker (`×2`) when its rows repeat.
 - **Bars:** four per line. A bar shows its chord in large type; a split bar shows its chords spread across the cell; the note sits below in small type. `%` is shown as written.
 

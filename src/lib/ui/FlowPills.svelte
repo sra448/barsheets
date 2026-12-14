@@ -2,7 +2,13 @@
 	import type { Song } from '#lib/core/parse.js';
 	import { sectionKind } from '#lib/core/sections.js';
 
-	let { song }: { song: Song } = $props();
+	type Props = {
+		song: Song;
+		/** The song's facts (key, tempo, …), shown at the far end of the strip. */
+		facts?: string;
+	};
+
+	let { song, facts }: Props = $props();
 
 	const steps = $derived(
 		song.flow.flatMap((id) => song.sections.find((section) => section.id === id) ?? [])
@@ -10,23 +16,37 @@
 </script>
 
 <div class="flow">
-	<div class="label">Flow</div>
-	<ol>
-		{#each steps as section, i (i)}
-			<li class="kind-{sectionKind(song, section)}" title={section.name}>{section.id}</li>
-		{/each}
-	</ol>
+	{#if steps.length > 0}
+		<div class="label">Flow</div>
+		<ol>
+			{#each steps as section, i (i)}
+				<li class="kind-{sectionKind(song, section)}" title={section.name}>{section.id}</li>
+			{/each}
+		</ol>
+	{/if}
+	{#if facts}
+		<div class="facts">{facts}</div>
+	{/if}
 </div>
 
 <style>
 	.flow {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: 16px;
+		gap: 8px 16px;
 		min-height: 56px;
 		padding: 10px 16px;
 		border-radius: 10px;
 		background: var(--strip);
+	}
+
+	.facts {
+		margin-left: auto;
+		color: var(--text-muted);
+		font-size: 15px;
+		font-weight: 500;
+		white-space: nowrap;
 	}
 
 	ol {
