@@ -9,6 +9,13 @@
 		<link rel="icon" href="%sveltekit.assets%/icon.svg" type="image/svg+xml" />
 		<link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
 		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
+		<script>
+			// Dark mode is applied here, before the app loads, so the page never flashes light.
+			if (localStorage.getItem('barsheets:dark') === '1') {
+				document.documentElement.classList.add('dark');
+				document.querySelector('meta[name="theme-color"]').content = '#121717';
+			}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

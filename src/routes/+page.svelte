@@ -5,6 +5,7 @@
 	import { joinSongs } from '#lib/core/files.js';
 	import { formatKey } from '#lib/core/key.js';
 	import { parse } from '#lib/core/parse.js';
+	import { prefs } from '#lib/prefs.svelte.js';
 	import { download, importSongs, songStore } from '#lib/songs.svelte.js';
 
 	let query = $state('');
@@ -67,6 +68,15 @@
 				hidden
 				onchange={importFiles}
 			/>
+			<button
+				class="btn"
+				class:on={prefs.dark}
+				type="button"
+				aria-pressed={prefs.dark}
+				onclick={() => (prefs.dark = !prefs.dark)}
+			>
+				Dark
+			</button>
 			<button class="btn" type="button" onclick={() => files?.click()}>Import</button>
 			<button class="btn" type="button" disabled={songs.length === 0} onclick={exportAll}>
 				Export all

@@ -58,8 +58,9 @@
 		max-height: 150px;
 	}
 
+	/* A keyboard is black and white in either mode. */
 	rect {
-		stroke: var(--text);
+		stroke: var(--ink);
 		stroke-width: 1;
 	}
 
@@ -68,12 +69,12 @@
 	}
 
 	.black {
-		fill: var(--text);
+		fill: var(--ink);
 	}
 
 	.dot {
 		fill: var(--amber-glow);
-		stroke: var(--text);
+		stroke: var(--ink);
 		stroke-width: 1;
 	}
 

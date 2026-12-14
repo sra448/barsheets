@@ -37,7 +37,7 @@
 	color-scheme: light;
 }
 
-/* Dark views: stage mode, the text editor pane. */
+/* Dark views: stage mode, the text editor pane, and the whole app in dark mode. */
 .dark {
 	--page: oklch(from var(--sea-green) 0.2 0.008 h);
 	--surface: oklch(from var(--sea-green) 0.26 0.01 h);
@@ -45,6 +45,8 @@
 	--surface-raised: oklch(from var(--sea-green) 0.34 0.012 h);
 	--surface-sunk: oklch(from var(--sea-green) 0.17 0.007 h);
 	--card: var(--surface);
+	--strip: var(--surface-raised);
+	--select: oklch(from var(--sea-green) 0.86 0.02 h);
 	--border: oklch(from var(--sea-green) 0.42 0.015 h);
 	--text: oklch(from var(--sea-green) 0.985 0.003 h);
 	--text-muted: oklch(from var(--sea-green) 0.8 0.014 h);
@@ -54,6 +56,13 @@
 	--action: var(--current);
 	--on-action: var(--ink);
 	color-scheme: dark;
+}
+
+/* Dark mode: the light views in the dark colours. Amber stays reserved for stage mode, so
+   primary buttons are light instead. */
+:root.dark {
+	--action: var(--text);
+	--on-action: var(--page);
 }
 
 /* SECTION COLOURS — badges and flow pills take the colour of their section: soft tints of the
@@ -90,6 +99,17 @@
 }
 .dominant {
 	--function: oklch(0.8 0.12 15);
+}
+
+/* On a dark card the letters are light, so the stroke behind them has to be dark. */
+.dark .tonic {
+	--function: oklch(0.47 0.12 250);
+}
+.dark .subdominant {
+	--function: oklch(0.47 0.13 310);
+}
+.dark .dominant {
+	--function: oklch(0.47 0.14 15);
 }
 
 /* BASE */

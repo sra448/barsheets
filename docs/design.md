@@ -29,7 +29,9 @@ These are the sea-green hue with almost all colour taken out, at different light
 | `select`     | `#354D4A` | Outline and text of the selected bar, `×2` markers, text links |
 | `action`     | `#1E2625` | Primary buttons (Play, Done), with a white label               |
 
-### Dark views (stage mode, text editor pane)
+### Dark views (stage mode, text editor pane, dark mode)
+
+Dark mode is optional and off by default; a toggle on the song list turns it on for this browser. It shows the light views in the colours below. Two things differ from stage mode: primary buttons are light instead of amber, because amber stays reserved for the playhead, and the function strokes are dark versions of their colours, because the letters standing in them are light.
 
 | Token            | Hex       | Used for                                           |
 | ---------------- | --------- | -------------------------------------------------- |

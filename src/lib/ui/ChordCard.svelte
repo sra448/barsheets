@@ -158,7 +158,7 @@
 	.swatch {
 		width: 12px;
 		height: 12px;
-		border: 1px solid var(--text);
+		border: 1px solid var(--ink);
 		border-radius: 50%;
 		background: var(--sea-green);
 	}

@@ -159,6 +159,11 @@
 		color: var(--text);
 	}
 
+	/* In dark mode the page is as dark as the pane, so the pane sinks in to stay visible. */
+	:global(:root.dark) .text {
+		background: var(--surface-sunk);
+	}
+
 	.problem {
 		display: flex;
 		align-items: baseline;
