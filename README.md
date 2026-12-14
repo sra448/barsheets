@@ -2,6 +2,8 @@
 
 Chord charts for the stage: a whole song on one screen, bar by bar, made for a tablet on the keyboard's music stand.
 
+**Try it: [sra448.github.io/barsheets](https://sra448.github.io/barsheets/)**. It runs in the browser, keeps your songs on your device and works offline once opened.
+
 A song is a plain-text file in the [barsheet format](docs/format.md). Every view is rendered from that text.
 
 ## What it does
@@ -44,4 +46,4 @@ The build is a static site with `404.html` as the app shell for song URLs, the w
 
 ## Deploying
 
-Every push to `main` runs the tests, builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). For this, Pages must be turned on in the repository settings with "GitHub Actions" as the source.
+Every push to `main` runs the tests, builds the site and publishes it to GitHub Pages at [sra448.github.io/barsheets](https://sra448.github.io/barsheets/) (`.github/workflows/deploy.yml`). For this, Pages must be turned on in the repository settings with "GitHub Actions" as the source.
