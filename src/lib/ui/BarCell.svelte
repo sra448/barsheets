@@ -46,10 +46,10 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		gap: 2px;
+		gap: 1px;
 		min-width: 0;
 		height: var(--bar-height, 68px);
-		padding: 0 12px;
+		padding: 0 var(--bar-pad, 12px);
 		overflow: hidden;
 		border: 1px solid var(--border);
 		border-radius: var(--radius);
@@ -68,13 +68,14 @@
 		justify-content: space-between;
 		gap: 6px;
 		font-family: var(--font-display);
-		font-size: var(--chord-size, 24px);
+		/* --squeeze is set by fitChart on bars whose chords are too wide for them. */
+		font-size: calc(var(--chord-size, 24px) * var(--squeeze, 1));
 		font-weight: 600;
 		line-height: 1.15;
 	}
 
 	.crowded .chords {
-		font-size: calc(var(--chord-size, 24px) * 0.8);
+		font-size: calc(var(--chord-size, 24px) * 0.8 * var(--squeeze, 1));
 		letter-spacing: -0.02em;
 	}
 
@@ -86,7 +87,7 @@
 	.note {
 		overflow: hidden;
 		color: var(--text-muted);
-		font-size: 11px;
+		font-size: var(--note-size, 11px);
 		line-height: 1.2;
 		text-overflow: ellipsis;
 		white-space: nowrap;
@@ -97,7 +98,7 @@
 		top: 4px;
 		right: 7px;
 		color: var(--select);
-		font-size: 12px;
+		font-size: var(--note-size, 12px);
 		font-weight: 600;
 	}
 </style>

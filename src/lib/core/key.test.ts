@@ -4,6 +4,7 @@ import {
 	chordLabel,
 	formatKey,
 	type Key,
+	keyScale,
 	noteNumber,
 	parseKey,
 	transposeChord,
@@ -23,6 +24,20 @@ describe('parseKey', () => {
 		expect(parseKey('F#m')).toEqual({ tonic: 'Fs', minor: true });
 		expect(parseKey('C minor')).toBeUndefined();
 		expect(parseKey('H')).toBeUndefined();
+	});
+});
+
+describe('keyScale', () => {
+	const notes = (text: string) => keyScale(key(text)).join(' ');
+
+	it('is the major scale of a major key', () => {
+		expect(notes('C')).toBe('C D E F G A B');
+		expect(notes('Eb')).toBe('Eb F G Ab Bb C D');
+	});
+
+	it('is the natural minor scale of a minor key', () => {
+		expect(notes('Am')).toBe('A B C D E F G');
+		expect(notes('F#m')).toBe('Fs Gs A B Cs D E');
 	});
 });
 

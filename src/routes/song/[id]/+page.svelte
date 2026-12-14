@@ -7,8 +7,10 @@
 	import { prefs } from '#lib/prefs.svelte.js';
 	import { songStore } from '#lib/songs.svelte.js';
 	import Chart from '#lib/ui/Chart.svelte';
+	import { fitChart } from '#lib/ui/fit.js';
 	import FlowPills from '#lib/ui/FlowPills.svelte';
 	import Missing from '#lib/ui/Missing.svelte';
+	import ScaleLine from '#lib/ui/ScaleLine.svelte';
 	import type { View } from '#lib/ui/view.js';
 
 	const id = $derived(page.params.id ?? '');
@@ -39,19 +41,16 @@
 		songStore.update(id, { transpose: semitones });
 	}
 
-	// The whole song on one screen: when it does not fit, the bars shrink before anything scrolls.
-	const SCALES = [1, 0.92, 0.84, 0.76, 0.68, 0.6];
+	// The whole song on one screen, as big as it fits.
 	let sheet = $state<HTMLElement>();
 	let width = $state(0);
 	let height = $state(0);
+	let fontsLoaded = $state(false);
+	void document.fonts.ready.then(() => (fontsLoaded = true));
 
 	$effect(() => {
-		if (!sheet) return;
-		void [song, view, width, height]; // fit again whenever any of these change
-		for (const scale of SCALES) {
-			sheet.style.setProperty('--scale', String(scale));
-			if (sheet.scrollHeight <= sheet.clientHeight) break;
-		}
+		void [song, view, width, height, fontsLoaded]; // fit again whenever any of these change
+		if (sheet) fitChart(sheet);
 	});
 </script>
 
@@ -126,6 +125,10 @@
 				</p>
 			{/if}
 		</main>
+
+		{#if shown && song.sections.length > 0}
+			<ScaleLine key={shown} />
+		{/if}
 	</div>
 {:else}
 	<Missing />
@@ -135,7 +138,7 @@
 	.screen {
 		display: flex;
 		flex-direction: column;
-		gap: 18px;
+		gap: 14px;
 		height: 100dvh;
 		padding: var(--page-pad);
 	}
@@ -162,11 +165,17 @@
 		cursor: default;
 	}
 
+	/* fitChart sets --scale; everything in the chart is sized from it. */
 	main {
 		--scale: 1;
-		--bar-height: calc(68px * var(--scale));
-		--chord-size: calc(24px * var(--scale));
-		--section-gap: calc(18px * var(--scale));
+		--bar-height: calc(60px * var(--scale));
+		--bar-pad: calc(10px * var(--scale));
+		--chord-size: calc(30px * var(--scale));
+		--note-size: max(11px, calc(12px * var(--scale)));
+		--badge-size: max(20px, calc(24px * var(--scale)));
+		--name-size: max(13px, calc(15px * var(--scale)));
+		--cue-size: max(12px, calc(13px * var(--scale)));
+		--section-gap: calc(16px * var(--scale));
 		flex: 1;
 		min-height: 0;
 		overflow-y: auto;

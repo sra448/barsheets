@@ -5,6 +5,7 @@ import {
 	MINOR_ROOTS,
 	type PitchClass,
 	ROOTS,
+	scaleTones,
 	toPitch,
 	toPitchClass,
 	transpose,
@@ -47,6 +48,13 @@ export function transposeKey(key: Key, semitones: number): Key {
 	const index = ROOTS.findIndex((root) => isSamePitchClass(root, key.tonic));
 	const roots = key.minor ? MINOR_ROOTS : ROOTS;
 	return { tonic: roots[wrapIndex(index + semitones, 12)], minor: key.minor };
+}
+
+// SCALE
+
+/** The notes of the key's own scale, from the tonic up: major, or natural minor in a minor key. */
+export function keyScale({ tonic, minor }: Key): PitchClass[] {
+	return scaleTones(tonic, minor ? 'naturalMinor' : 'major');
 }
 
 // TRANSPOSING
