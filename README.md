@@ -41,3 +41,7 @@ pnpm build      # static build into ./build
 ```
 
 The build is a static site with `404.html` as the app shell for song URLs, the way GitHub Pages serves it. Set `BASE_PATH` (for example `/barsheets`) when the site is not served from the root.
+
+## Deploying
+
+Every push to `main` runs the tests, builds the site and publishes it to GitHub Pages (`.github/workflows/deploy.yml`). For this, Pages must be turned on in the repository settings with "GitHub Actions" as the source.
