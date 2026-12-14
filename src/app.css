@@ -1,6 +1,7 @@
 /* DESIGN TOKENS — see docs/design.md.
-   The five palette colours are the only fixed values. Every other colour is the sea-green hue
-   at another lightness, so a new palette means changing these five lines. */
+   Colour carries meaning in a chart (sections, chord functions, the current bar), so the app
+   itself stays out of the way: every surface, border and text colour is a near-grey that keeps
+   only a trace of the sea-green hue. The five palette colours are the only fixed values. */
 :root {
 	--amber-glow: #ff9f1c;
 	--honey-bronze: #ffbf69;
@@ -8,7 +9,7 @@
 	--frozen-water: #cbf3f0;
 	--sea-green: #2ec4b6;
 
-	--ink: oklch(from var(--sea-green) 0.277 0.037 h);
+	--ink: oklch(from var(--sea-green) 0.26 0.012 h);
 	--deep: oklch(from var(--sea-green) 0.529 0.09 h);
 	--danger: #fca5a5; /* the one colour from outside the palette */
 
@@ -24,32 +25,34 @@
 /* Light views: chart, editing. */
 :root,
 .light {
-	--page: oklch(from var(--sea-green) 0.985 0.009 h);
+	--page: oklch(from var(--sea-green) 0.98 0.004 h);
 	--card: var(--white);
-	--strip: var(--frozen-water);
-	--border: oklch(from var(--sea-green) 0.868 0.042 h);
+	--strip: oklch(from var(--sea-green) 0.94 0.008 h);
+	--border: oklch(from var(--sea-green) 0.87 0.012 h);
 	--text: var(--ink);
-	--text-muted: oklch(from var(--sea-green) 0.476 0.034 h);
-	--select: var(--deep);
-	--action: var(--amber-glow);
-	--on-action: var(--ink);
+	--text-muted: oklch(from var(--sea-green) 0.48 0.014 h);
+	--select: oklch(from var(--sea-green) 0.4 0.03 h);
+	--action: var(--ink);
+	--on-action: var(--white);
 	color-scheme: light;
 }
 
 /* Dark views: stage mode, the text editor pane. */
 .dark {
-	--page: oklch(from var(--sea-green) 0.222 0.026 h);
-	--surface: oklch(from var(--sea-green) 0.285 0.036 h);
-	--surface-dim: oklch(from var(--sea-green) 0.256 0.031 h);
-	--surface-raised: oklch(from var(--sea-green) 0.36 0.046 h);
-	--surface-sunk: oklch(from var(--sea-green) 0.186 0.021 h);
+	--page: oklch(from var(--sea-green) 0.2 0.008 h);
+	--surface: oklch(from var(--sea-green) 0.26 0.01 h);
+	--surface-dim: oklch(from var(--sea-green) 0.235 0.009 h);
+	--surface-raised: oklch(from var(--sea-green) 0.34 0.012 h);
+	--surface-sunk: oklch(from var(--sea-green) 0.17 0.007 h);
 	--card: var(--surface);
-	--border: oklch(from var(--sea-green) 0.445 0.056 h);
-	--text: oklch(from var(--sea-green) 0.985 0.009 h);
-	--text-muted: oklch(from var(--sea-green) 0.817 0.053 h);
-	--text-faint: oklch(from var(--sea-green) 0.734 0.057 h);
+	--border: oklch(from var(--sea-green) 0.42 0.015 h);
+	--text: oklch(from var(--sea-green) 0.985 0.003 h);
+	--text-muted: oklch(from var(--sea-green) 0.8 0.014 h);
+	--text-faint: oklch(from var(--sea-green) 0.7 0.014 h);
 	--current: var(--amber-glow);
 	--current-fill: oklch(from var(--amber-glow) 0.297 0.05 calc(h + 14));
+	--action: var(--current);
+	--on-action: var(--ink);
 	color-scheme: dark;
 }
 

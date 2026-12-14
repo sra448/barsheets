@@ -1,45 +1,45 @@
 # Design tokens
 
-The look is based on a five-colour palette ("Tropical Sunrise"). The palette is defined once as CSS custom properties, and every other colour is derived from it, so swapping the palette later means changing five values.
+Colour carries meaning in a chart: section colours, chord functions, the current bar. So the app itself is nearly grey. Its surfaces, borders and text keep only a trace of the sea-green hue, and the palette colours ("Tropical Sunrise") appear only where they say something.
 
 ## Palette
 
-| Name            | Hex       | Used for                                                                   |
-| --------------- | --------- | -------------------------------------------------------------------------- |
-| Amber Glow      | `#ff9f1c` | Actions (Play, Done, pressed keys); current bar and position in stage mode |
-| Honey Bronze    | `#ffbf69` | Section colour; notes in the text editor                                   |
-| White           | `#ffffff` | Bar cards                                                                  |
-| Frozen Water    | `#cbf3f0` | Flow strip; fill behind a selected bar                                     |
-| Light Sea Green | `#2ec4b6` | Section colour; header names in the text editor                            |
+| Name            | Hex       | Used for                                                           |
+| --------------- | --------- | ------------------------------------------------------------------ |
+| Amber Glow      | `#ff9f1c` | Section colour; current bar, position and tap button in stage mode |
+| Honey Bronze    | `#ffbf69` | Section colour; notes in the text editor                           |
+| White           | `#ffffff` | Bar cards                                                          |
+| Frozen Water    | `#cbf3f0` | Not used at the moment                                             |
+| Light Sea Green | `#2ec4b6` | Section colour; header names in the text editor                    |
 
-## Derived colours
+## Neutral colours
 
-These are the palette's sea-green hue at other lightness levels. The values below are the ones used in the sketches; in code they should be derived (`oklch()` relative colours or `color-mix()`) instead of hard-coded.
+These are the sea-green hue with almost all colour taken out, at different lightness levels. In code they are derived from the palette with `oklch()` relative colours; the hex values below are what that gives.
 
 ### Light views (chart, editing)
 
 | Token        | Hex       | Used for                                                       |
 | ------------ | --------- | -------------------------------------------------------------- |
-| `page`       | `#F4FCFB` | Page background                                                |
+| `page`       | `#F6F9F9` | Page background                                                |
 | `card`       | `#ffffff` | Bars, buttons                                                  |
-| `strip`      | `#cbf3f0` | Flow strip, selected-bar fill                                  |
-| `border`     | `#B5DDD9` | Bar and button borders                                         |
-| `text`       | `#0F2E2B` | Main text, chords                                              |
-| `text-muted` | `#47635F` | Notes, lyric cues, labels                                      |
-| `select`     | `#0E7C72` | Outline and text of the selected bar, `×2` markers, text links |
-| `action`     | `#ff9f1c` | Primary buttons, with `text` as the label colour               |
+| `strip`      | `#E6EDEC` | Flow strip, selected-bar fill, pressed toggles                 |
+| `border`     | `#CCD7D5` | Bar and button borders                                         |
+| `text`       | `#1E2625` | Main text, chords                                              |
+| `text-muted` | `#55605F` | Notes, lyric cues, labels                                      |
+| `select`     | `#354D4A` | Outline and text of the selected bar, `×2` markers, text links |
+| `action`     | `#1E2625` | Primary buttons (Play, Done), with a white label               |
 
 ### Dark views (stage mode, text editor pane)
 
 | Token            | Hex       | Used for                                           |
 | ---------------- | --------- | -------------------------------------------------- |
-| `page`           | `#0B1F1D` | Background                                         |
-| `surface`        | `#12302D` | Upcoming bars, buttons, current line in the editor |
-| `surface-dim`    | `#0F2826` | Bars already played                                |
-| `surface-raised` | `#1C4541` | Upcoming steps in the flow strip                   |
-| `border`         | `#2B5E59` | Borders                                            |
-| `text`           | `#F4FCFB` | Main text                                          |
-| `text-muted`     | `#9CCFCA` | Secondary text, played bars                        |
+| `page`           | `#121717` | Background                                         |
+| `surface`        | `#1F2625` | Upcoming bars, buttons, current line in the editor |
+| `surface-dim`    | `#19201F` | Bars already played                                |
+| `surface-raised` | `#313A39` | Upcoming steps in the flow strip                   |
+| `border`         | `#44504E` | Borders                                            |
+| `text`           | `#F8FBFA` | Main text                                          |
+| `text-muted`     | `#B4C1BF` | Secondary text, played bars                        |
 | `current`        | `#ff9f1c` | Current bar outline, current flow step, beat dots  |
 | `current-fill`   | `#3A2A0C` | Fill of the current bar                            |
 
@@ -55,10 +55,10 @@ Badges and flow pills take the colour of their section, so the shape of a song i
 
 | Section      | Background | Label     |
 | ------------ | ---------- | --------- |
-| Intro, Outro | `#0F2E2B`  | `#ffffff` |
-| Verse        | `#2ec4b6`  | `#0F2E2B` |
-| Pre-chorus   | `#ffbf69`  | `#0F2E2B` |
-| Chorus       | `#ff9f1c`  | `#0F2E2B` |
+| Intro, Outro | `#1E2625`  | `#ffffff` |
+| Verse        | `#2ec4b6`  | `#1E2625` |
+| Pre-chorus   | `#ffbf69`  | `#1E2625` |
+| Chorus       | `#ff9f1c`  | `#1E2625` |
 | Bridge       | `#0E7C72`  | `#ffffff` |
 
 Honey Bronze and Amber Glow are close, so pre-chorus and chorus look similar. This may need a different assignment. Sections with other ids need a fallback, for example cycling through the list.
