@@ -75,6 +75,17 @@
 	--on-section: var(--white);
 }
 
+/* FUNCTION COLOURS — what a chord does in its key. Hues the sections do not use. */
+.tonic {
+	--function: oklch(0.66 0.15 250);
+}
+.subdominant {
+	--function: oklch(0.66 0.17 310);
+}
+.dominant {
+	--function: oklch(0.66 0.2 15);
+}
+
 /* BASE */
 *,
 *::before,

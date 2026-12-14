@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Bar } from '#lib/core/parse.js';
 	import ChordName from './ChordName.svelte';
-	import { formatNote, itemLabel, type View } from './view.js';
+	import { barFunction, formatNote, itemFunction, itemLabel, type View } from './view.js';
 
 	type Props = {
 		bar: Bar;
@@ -12,9 +12,11 @@
 		times?: number;
 		/** Keep the line for the note free even without one, so chords line up across bars. */
 		noteLine?: boolean;
+		/** For a '%' bar: the bar it repeats. */
+		sounding?: Bar;
 	};
 
-	let { bar, view, selected = false, times = 1, noteLine = false }: Props = $props();
+	let { bar, view, selected = false, times = 1, noteLine = false, sounding }: Props = $props();
 
 	// A bar shared by several chords has less room for each.
 	const crowded = $derived(
@@ -25,10 +27,10 @@
 <div class="bar" class:selected class:crowded>
 	<div class="chords">
 		{#if bar.same}
-			<span>%</span>
+			<span class={barFunction(sounding, view)}>%</span>
 		{:else}
 			{#each bar.items as item, i (i)}
-				<span class:unknown={!item.chord}>
+				<span class={[itemFunction(item, view), { unknown: !item.chord }]}>
 					<ChordName label={itemLabel(item, view)} numbers={view.numbers && !!item.chord} />
 				</span>
 			{/each}
@@ -86,6 +88,16 @@
 	.unknown {
 		text-decoration: underline wavy var(--danger);
 		text-decoration-thickness: 1.5px;
+	}
+
+	/* A chord's function in the key, as a line under it in the function's colour. */
+	.tonic,
+	.subdominant,
+	.dominant {
+		text-decoration: underline var(--function);
+		text-decoration-thickness: 0.11em;
+		text-underline-offset: 0.16em;
+		text-decoration-skip-ink: none;
 	}
 
 	.note {

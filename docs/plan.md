@@ -42,6 +42,7 @@ These are pure functions and should be written and tested before any UI.
 
 ## Decisions made while building
 
+- **Functions** are read from each chord alone (`core/function.ts`): the step of its root and whether its quality fits the key. A chord whose role depends on context gets its most common one (Em in C major is tonic). In a minor key, the major chord on 5 and the diminished chord on the raised 7 count as dominants.
 - **Numbers** count steps of the key's own scale: major, or natural minor in a minor key. In A minor, Am is 1m, F is 6, G is 7 and E7 is 5⁷. The alternative (numbering a minor key from its relative major, as Nashville charts often do) would make Am a 6m.
 - **Bar count** in the chart header is the number of bars played, following the flow and the row repeats.
 - **Row repeats** are marked on the last bar of the row (`×2`), not on the section, since they belong to one row.

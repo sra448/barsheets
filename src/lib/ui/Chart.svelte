@@ -2,7 +2,7 @@
 	import type { Bar, Song } from '#lib/core/parse.js';
 	import BarCell from './BarCell.svelte';
 	import SectionHead from './SectionHead.svelte';
-	import type { View } from './view.js';
+	import { repeatedBars, type View } from './view.js';
 
 	type Props = {
 		song: Song;
@@ -16,6 +16,8 @@
 	let { song, view, selected, columns = 2 }: Props = $props();
 
 	// In a song with notes, every bar keeps a line for one, so the chords sit at the same height.
+	const sounding = $derived(repeatedBars(song));
+
 	const noteLine = $derived(
 		song.sections.some((section) => section.rows.some((row) => row.bars.some((bar) => bar.note)))
 	);
@@ -36,6 +38,7 @@
 									{bar}
 									{view}
 									{noteLine}
+									sounding={sounding.get(bar)}
 									selected={bar === selected}
 									times={i === row.bars.length - 1 ? row.times : 1}
 								/>

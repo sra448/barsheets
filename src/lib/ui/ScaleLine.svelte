@@ -2,7 +2,7 @@
 	import { formatKey, type Key, keyScale } from '#lib/core/key.js';
 	import { format } from '#lib/theory/index.js';
 
-	let { key }: { key: Key } = $props();
+	let { key, functions = false }: { key: Key; functions?: boolean } = $props();
 
 	const notes = $derived(keyScale(key).map(format));
 </script>
@@ -15,13 +15,22 @@
 			<li><span class="step">{i + 1}</span>{note}</li>
 		{/each}
 	</ol>
+	{#if functions}
+		<!-- What the lines under the chords mean. -->
+		<ul>
+			<li class="tonic">home</li>
+			<li class="subdominant">away</li>
+			<li class="dominant">tension</li>
+		</ul>
+	{/if}
 </div>
 
 <style>
 	.scale {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: baseline;
-		gap: 18px;
+		gap: 6px 18px;
 		padding: 0 14px;
 		color: var(--text-muted);
 	}
@@ -34,7 +43,22 @@
 		list-style: none;
 	}
 
-	li {
+	ul {
+		display: flex;
+		gap: 16px;
+		margin: 0 0 0 auto;
+		padding: 0;
+		list-style: none;
+		font-size: 14px;
+	}
+
+	ul li {
+		text-decoration: underline var(--function);
+		text-decoration-thickness: 3px;
+		text-underline-offset: 4px;
+	}
+
+	ol li {
 		display: flex;
 		align-items: baseline;
 		gap: 5px;

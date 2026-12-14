@@ -19,6 +19,8 @@ The aim is no scrolling and big text. The bars grow until the song takes about n
 
 At the bottom, less prominent than the chart, a line shows the scale of the key: each note with its step number (`1 A  2 B  3 C …`). It follows the transposition, and it tells what the numbers stand for when the chart shows numbers. A minor key shows its natural minor scale.
 
+**Functions** (optional, off by default, being tried out): a toggle draws a coloured line under each chord for what it does in the key: home (tonic), away (subdominant) or tension (dominant). A chord from outside the key gets no line. A `%` bar gets the line of the bar it repeats. The scale line then carries the legend.
+
 ## 2. Stage mode
 
 ![Stage mode sketch](sketches/2-stage-mode.png)

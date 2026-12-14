@@ -45,6 +45,10 @@ These are the palette's sea-green hue at other lightness levels. The values belo
 
 The red of the editor's error strip (`#FCA5A5` on `surface`) is the only colour from outside the palette.
 
+## Function colours
+
+The optional function lines under chords use three hues the palette does not have, so they cannot be mistaken for section colours: blue for tonic, violet for subdominant, red for dominant. They are defined once in `app.css` (`--function`). Like the error red, they are from outside the palette.
+
 ## Section colours
 
 Badges and flow pills take the colour of their section, so the shape of a song is readable from the colours alone.
