@@ -10,9 +10,11 @@
 		selected?: boolean;
 		/** Shown in the corner of the last bar of a repeated row. */
 		times?: number;
+		/** Keep the line for the note free even without one, so chords line up across bars. */
+		noteLine?: boolean;
 	};
 
-	let { bar, view, selected = false, times = 1 }: Props = $props();
+	let { bar, view, selected = false, times = 1, noteLine = false }: Props = $props();
 
 	// A bar shared by several chords has less room for each.
 	const crowded = $derived(
@@ -34,6 +36,8 @@
 	</div>
 	{#if bar.note}
 		<div class="note">{formatNote(bar.note)}</div>
+	{:else if noteLine}
+		<div class="note" aria-hidden="true">&nbsp;</div>
 	{/if}
 	{#if times > 1}
 		<div class="times">×{times}</div>

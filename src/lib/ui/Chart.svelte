@@ -14,6 +14,11 @@
 	};
 
 	let { song, view, selected, columns = 2 }: Props = $props();
+
+	// In a song with notes, every bar keeps a line for one, so the chords sit at the same height.
+	const noteLine = $derived(
+		song.sections.some((section) => section.rows.some((row) => row.bars.some((bar) => bar.note)))
+	);
 </script>
 
 <!-- Each section once, as written; the flow says how often and in which order. -->
@@ -30,6 +35,7 @@
 								<BarCell
 									{bar}
 									{view}
+									{noteLine}
 									selected={bar === selected}
 									times={i === row.bars.length - 1 ? row.times : 1}
 								/>
