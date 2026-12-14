@@ -90,13 +90,13 @@
 		text-decoration-thickness: 1.5px;
 	}
 
-	/* A chord's function in the key, as a line under it in the function's colour. */
+	/* A chord's function in the key, as a bold line in the function's colour that the letters stand in. */
 	.tonic,
 	.subdominant,
 	.dominant {
 		text-decoration: underline var(--function);
-		text-decoration-thickness: 0.11em;
-		text-underline-offset: 0.16em;
+		text-decoration-thickness: 0.2em;
+		text-underline-offset: -0.03em;
 		text-decoration-skip-ink: none;
 	}
 

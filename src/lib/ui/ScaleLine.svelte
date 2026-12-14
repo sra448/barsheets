@@ -54,8 +54,9 @@
 
 	ul li {
 		text-decoration: underline var(--function);
-		text-decoration-thickness: 3px;
-		text-underline-offset: 4px;
+		text-decoration-thickness: 4px;
+		text-underline-offset: 0;
+		text-decoration-skip-ink: none;
 	}
 
 	ol li {
