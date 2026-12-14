@@ -77,13 +77,13 @@
 
 /* FUNCTION COLOURS — what a chord does in its key. Hues the sections do not use. */
 .tonic {
-	--function: oklch(0.66 0.15 250);
+	--function: oklch(0.8 0.1 250);
 }
 .subdominant {
-	--function: oklch(0.66 0.17 310);
+	--function: oklch(0.8 0.11 310);
 }
 .dominant {
-	--function: oklch(0.66 0.2 15);
+	--function: oklch(0.8 0.12 15);
 }
 
 /* BASE */

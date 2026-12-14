@@ -95,8 +95,8 @@
 	.subdominant,
 	.dominant {
 		text-decoration: underline var(--function);
-		text-decoration-thickness: 0.2em;
-		text-underline-offset: -0.03em;
+		text-decoration-thickness: 0.34em;
+		text-underline-offset: -0.2em;
 		text-decoration-skip-ink: none;
 	}
 
