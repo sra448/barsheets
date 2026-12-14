@@ -72,10 +72,14 @@
 {#if stored && song}
 	<div class="screen">
 		<header class="topbar">
-			<div class="titles">
-				<h1>{song.title ?? 'Untitled'}</h1>
-				<div class="subtitle">
-					<a href={resolve('/')}>Songs</a> · {facts}
+			<div class="lead">
+				<a class="btn back" href={resolve('/')}>
+					<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6" /></svg>
+					Songs
+				</a>
+				<div class="titles">
+					<h1>{song.title ?? 'Untitled'}</h1>
+					<div class="subtitle">{facts}</div>
 				</div>
 			</div>
 			<div class="actions">
@@ -164,6 +168,29 @@
 		gap: 14px;
 		height: 100dvh;
 		padding: var(--page-pad);
+	}
+
+	.lead {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		min-width: 0;
+	}
+
+	.back {
+		flex-shrink: 0;
+		padding: 0 16px 0 12px;
+		font-weight: 600;
+	}
+
+	.back svg {
+		width: 9px;
+		height: 14px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2.2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
 	}
 
 	.transpose {
