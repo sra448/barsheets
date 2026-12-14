@@ -19,6 +19,8 @@ The aim is no scrolling and big text. The bars grow until the song takes about n
 
 At the bottom, less prominent than the chart, a line shows the scale of the key: each note with its step number (`1 A  2 B  3 C …`). It follows the transposition, and it tells what the numbers stand for when the chart shows numbers. A minor key shows its natural minor scale.
 
+**Chord card:** tapping a chord opens a card with its notes, from the root up, each with its step in the chord (`E A B` / `1 4 5` for Esus4), and a keyboard with those keys marked. The bass of a slash chord is shown below the chord in another colour. The card shows the chord in the key the chart is shown in. It closes with its button, a tap beside it, or Escape. A quality the app does not understand gets a card that says so.
+
 **Functions** (optional, off by default, being tried out): a toggle draws a bold coloured line at the foot of each chord, overlapping the letters like a highlighter, for what it does in the key: home (tonic), away (subdominant) or tension (dominant). A chord from outside the key gets no line. A `%` bar gets the line of the bar it repeats. The scale line then carries the legend.
 
 ## 2. Stage mode

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import type { ChordSymbol } from '#lib/core/chord.js';
 	import type { Bar, Song } from '#lib/core/parse.js';
 	import BarCell from './BarCell.svelte';
 	import SectionHead from './SectionHead.svelte';
@@ -11,9 +12,11 @@
 		selected?: Bar;
 		/** How many columns of sections to lay out when there is room. */
 		columns?: 1 | 2;
+		/** Called with a chord when it is tapped. */
+		onchord?: (chord: ChordSymbol) => void;
 	};
 
-	let { song, view, selected, columns = 2 }: Props = $props();
+	let { song, view, selected, columns = 2, onchord }: Props = $props();
 
 	// In a song with notes, every bar keeps a line for one, so the chords sit at the same height.
 	const sounding = $derived(repeatedBars(song));
@@ -38,6 +41,7 @@
 									{bar}
 									{view}
 									{noteLine}
+									{onchord}
 									sounding={sounding.get(bar)}
 									selected={bar === selected}
 									times={i === row.bars.length - 1 ? row.times : 1}

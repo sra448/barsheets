@@ -1,6 +1,7 @@
+import type { ChordSymbol } from '#lib/core/chord.js';
 import { chordFunction, type HarmonicFunction } from '#lib/core/function.js';
 import type { Bar, BarItem, Song } from '#lib/core/parse.js';
-import { chordLabel, type ChordLabel, type Key } from '#lib/core/key.js';
+import { chordLabel, type ChordLabel, type Key, transposeChord } from '#lib/core/key.js';
 
 /** How a chart is being looked at: in which key, and as letters or numbers. */
 export type View = {
@@ -17,6 +18,12 @@ export type View = {
 export function itemLabel(item: BarItem, view: View): ChordLabel {
 	if (!item.chord) return { root: item.text, quality: '' };
 	return chordLabel(item.chord, view.written, view.shown, view.numbers);
+}
+
+/** The chord a view sounds for something written in a bar: the written chord, transposed. */
+export function itemChord(item: BarItem, view: View): ChordSymbol | undefined {
+	if (!item.chord || !view.written || !view.shown) return item.chord;
+	return transposeChord(item.chord, view.written, view.shown);
 }
 
 /** The function to mark a chord with, if the view marks functions and the chord has one. */

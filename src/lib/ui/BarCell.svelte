@@ -1,7 +1,15 @@
 <script lang="ts">
+	import type { ChordSymbol } from '#lib/core/chord.js';
 	import type { Bar } from '#lib/core/parse.js';
 	import ChordName from './ChordName.svelte';
-	import { barFunction, formatNote, itemFunction, itemLabel, type View } from './view.js';
+	import {
+		barFunction,
+		formatNote,
+		itemChord,
+		itemFunction,
+		itemLabel,
+		type View
+	} from './view.js';
 
 	type Props = {
 		bar: Bar;
@@ -14,9 +22,19 @@
 		noteLine?: boolean;
 		/** For a '%' bar: the bar it repeats. */
 		sounding?: Bar;
+		/** Called with a chord when it is tapped; without it, chords are plain text. */
+		onchord?: (chord: ChordSymbol) => void;
 	};
 
-	let { bar, view, selected = false, times = 1, noteLine = false, sounding }: Props = $props();
+	let {
+		bar,
+		view,
+		selected = false,
+		times = 1,
+		noteLine = false,
+		sounding,
+		onchord
+	}: Props = $props();
 
 	// A bar shared by several chords has less room for each.
 	const crowded = $derived(
@@ -30,9 +48,22 @@
 			<span class={barFunction(sounding, view)}>%</span>
 		{:else}
 			{#each bar.items as item, i (i)}
-				<span class={[itemFunction(item, view), { unknown: !item.chord }]}>
-					<ChordName label={itemLabel(item, view)} numbers={view.numbers && !!item.chord} />
-				</span>
+				{@const chord = onchord && itemChord(item, view)}
+				{@const look = [itemFunction(item, view), { unknown: !item.chord }]}
+				{#if chord}
+					<button
+						class={look}
+						type="button"
+						title="Show the notes of this chord"
+						onclick={() => onchord?.(chord)}
+					>
+						<ChordName label={itemLabel(item, view)} numbers={view.numbers} />
+					</button>
+				{:else}
+					<span class={look}>
+						<ChordName label={itemLabel(item, view)} numbers={view.numbers && !!item.chord} />
+					</span>
+				{/if}
 			{/each}
 		{/if}
 	</div>
@@ -83,6 +114,18 @@
 	.crowded .chords {
 		font-size: calc(var(--chord-size, 24px) * 0.8 * var(--squeeze, 1));
 		letter-spacing: -0.02em;
+	}
+
+	button {
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		cursor: pointer;
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: transparent;
 	}
 
 	.unknown {

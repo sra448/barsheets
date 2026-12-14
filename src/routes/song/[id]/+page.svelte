@@ -1,12 +1,14 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
+	import type { ChordSymbol } from '#lib/core/chord.js';
 	import { formatKey, transposeKey } from '#lib/core/key.js';
 	import { parse } from '#lib/core/parse.js';
 	import { buildTimeline } from '#lib/core/timeline.js';
 	import { prefs } from '#lib/prefs.svelte.js';
 	import { songStore } from '#lib/songs.svelte.js';
 	import Chart from '#lib/ui/Chart.svelte';
+	import ChordCard from '#lib/ui/ChordCard.svelte';
 	import { fitChart } from '#lib/ui/fit.js';
 	import FlowPills from '#lib/ui/FlowPills.svelte';
 	import Missing from '#lib/ui/Missing.svelte';
@@ -45,6 +47,10 @@
 		const semitones = by === 0 ? 0 : ((((stored.transpose + by + 5) % 12) + 12) % 12) - 5;
 		songStore.update(id, { transpose: semitones });
 	}
+
+	// The chord whose notes are being looked up, if any.
+	let lookedUp = $state<ChordSymbol>();
+	const lookUp = (chord: ChordSymbol) => (lookedUp = chord);
 
 	// The whole song on one screen, as big as it fits.
 	let sheet = $state<HTMLElement>();
@@ -132,7 +138,7 @@
 
 		<main bind:this={sheet} bind:clientWidth={width} bind:clientHeight={height}>
 			{#if song.sections.length > 0}
-				<Chart {song} {view} />
+				<Chart {song} {view} onchord={lookUp} />
 			{:else}
 				<p class="empty">
 					This song has no bars yet.
@@ -144,6 +150,8 @@
 		{#if shown && song.sections.length > 0}
 			<ScaleLine key={shown} functions={prefs.functions} />
 		{/if}
+
+		<ChordCard chord={lookedUp} onclose={() => (lookedUp = undefined)} />
 	</div>
 {:else}
 	<Missing />
