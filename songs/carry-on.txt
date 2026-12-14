@@ -1,0 +1,22 @@
+title: Carry On
+artist: J.J. Cale
+key: Bm  tempo: 108  time: 4/4
+flow: I V R V R S V R O
+
+[I] Intro
+| Bm | % | % | % | x2
+
+[V] Verse
+| Bm | % | Em | Bm |
+| G | % | F# | % |
+
+[R] Refrain > Carry on, carry on…
+| Bm | A | Bm F# | Bm | x2
+
+[S] Solo > guitar
+| Bm | % | Em | Bm |
+| G | % | F# | % |
+| Bm | A | Bm F# | Bm |
+
+[O] Outro > fade
+| Bm | A | Bm F# | Bm | x2
