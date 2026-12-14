@@ -51,17 +51,17 @@ The optional function lines under chords use three hues the palette does not hav
 
 ## Section colours
 
-Badges and flow pills take the colour of their section, so the shape of a song is readable from the colours alone.
+Badges and flow pills take the colour of their section, so the shape of a song is readable from the colours alone. The colours are soft tints of the palette with dark letters (`text`), so they fit the near-grey app and do not compete with the chords.
 
-| Section      | Background | Label     |
-| ------------ | ---------- | --------- |
-| Intro, Outro | `#1E2625`  | `#ffffff` |
-| Verse        | `#2ec4b6`  | `#1E2625` |
-| Pre-chorus   | `#ffbf69`  | `#1E2625` |
-| Chorus       | `#ff9f1c`  | `#1E2625` |
-| Bridge       | `#0E7C72`  | `#ffffff` |
+| Section      | Background               |
+| ------------ | ------------------------ |
+| Intro, Outro | Neutral grey             |
+| Verse        | Light sea green          |
+| Pre-chorus   | Pale honey               |
+| Chorus       | Soft amber               |
+| Bridge       | Sea green, a step darker |
 
-Honey Bronze and Amber Glow are close, so pre-chorus and chorus look similar. This may need a different assignment. Sections with other ids need a fallback, for example cycling through the list.
+Verse and bridge share a hue and differ in lightness only. Sections with other ids cycle through the list.
 
 ## Contrast rules
 

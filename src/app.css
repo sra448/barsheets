@@ -56,26 +56,29 @@
 	color-scheme: dark;
 }
 
-/* SECTION COLOURS — badges and flow pills take the colour of their section. */
+/* SECTION COLOURS — badges and flow pills take the colour of their section: soft tints of the
+   palette with dark letters, so they tell sections apart without shouting. */
+.kind-edge,
+.kind-verse,
+.kind-pre,
+.kind-chorus,
+.kind-bridge {
+	--on-section: var(--ink);
+}
 .kind-edge {
-	--section: var(--ink);
-	--on-section: var(--white);
+	--section: oklch(from var(--sea-green) 0.87 0.012 h);
 }
 .kind-verse {
-	--section: var(--sea-green);
-	--on-section: var(--ink);
+	--section: oklch(from var(--sea-green) 0.9 0.07 h);
 }
 .kind-pre {
-	--section: var(--honey-bronze);
-	--on-section: var(--ink);
+	--section: oklch(from var(--honey-bronze) 0.93 0.07 h);
 }
 .kind-chorus {
-	--section: var(--amber-glow);
-	--on-section: var(--ink);
+	--section: oklch(from var(--amber-glow) 0.86 0.12 h);
 }
 .kind-bridge {
-	--section: var(--deep);
-	--on-section: var(--white);
+	--section: oklch(from var(--sea-green) 0.78 0.08 h);
 }
 
 /* FUNCTION COLOURS — what a chord does in its key. Hues the sections do not use. */
