@@ -84,3 +84,49 @@ export function chordFunction(chord: ChordSymbol, key: Key): HarmonicFunction | 
 	});
 	return role?.function;
 }
+
+// CHORDS FROM OUTSIDE THE KEY
+
+// Roots that are no step of the key, where a chord built on them is usually borrowed from the
+// key's other mode and does the job of the chord it stands in for.
+const BORROWED_MAJOR: Record<string, HarmonicFunction> = {
+	'♭2': S,
+	'♭3': T,
+	'♭6': S,
+	'♭7': S
+};
+const BORROWED_MINOR: Record<string, HarmonicFunction> = { '♭2': S, '♯6': S };
+
+/** The function of a chord, and whether it is a chord of the key or one from outside it. */
+export type ChordRole = {
+	function: HarmonicFunction;
+	outside: boolean;
+};
+
+/**
+ * The job a chord does in a key, also for chords from outside it, where that can be told from
+ * the chord alone. These are rules of thumb, not analysis:
+ * - a dominant seventh the key does not have is tension aimed at some other chord (D7 in C major
+ *   leads to G), and so is a major chord where a major key has a minor one;
+ * - any other chord on a step of the key does what that step's own chord does, altered: Cm in
+ *   E minor stands where C would, a darker subdominant;
+ * - chords on a few other roots are borrowed from the parallel key (B♭ in C major).
+ * Undefined when none of this applies.
+ */
+export function chordRole(chord: ChordSymbol, key: Key): ChordRole | undefined {
+	const own = chordFunction(chord, key);
+	if (own) return { function: own, outside: false };
+
+	const step = noteNumber(chord.root, key);
+	const roles = key.minor ? (MINOR[step] ?? []) : MAJOR[step] ? [MAJOR[step]] : [];
+	if (roles.length === 0) {
+		const borrowed = (key.minor ? BORROWED_MINOR : BORROWED_MAJOR)[step];
+		return borrowed && { function: borrowed, outside: true };
+	}
+
+	const major = third(chord.quality) === 'major';
+	const secondaryDominant =
+		(major && seventh(chord.quality) === 'dominant' && step !== '4') ||
+		(major && (key.minor ? step === '2' : ['2', '3', '6'].includes(step)));
+	return { function: secondaryDominant ? D : roles[0].function, outside: true };
+}

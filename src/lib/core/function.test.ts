@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { parseChord } from './chord.js';
-import { chordFunction } from './function.js';
+import { chordFunction, chordRole } from './function.js';
 import { parseKey } from './key.js';
 
 const fn = (chord: string, key: string) => chordFunction(parseChord(chord)!, parseKey(key)!);
+const role = (chord: string, key: string) => {
+	const found = chordRole(parseChord(chord)!, parseKey(key)!);
+	return found && (found.outside ? 'outside ' : '') + found.function;
+};
 
 describe('chordFunction', () => {
 	it('sorts the chords of a major key into three functions', () => {
@@ -51,5 +55,39 @@ describe('chordFunction', () => {
 		expect(fn('Fm', 'C')).toBeUndefined();
 		expect(fn('Caug', 'C')).toBeUndefined();
 		expect(fn('A', 'Am')).toBeUndefined();
+	});
+});
+
+describe('chordRole', () => {
+	it('gives the chords of the key their function', () => {
+		expect(role('F', 'C')).toBe('subdominant');
+		expect(role('E7', 'Am')).toBe('dominant');
+	});
+
+	it('gives an altered chord the job of the chord it stands in for', () => {
+		expect(role('Cm7', 'Em')).toBe('outside subdominant');
+		expect(role('Fm', 'C')).toBe('outside subdominant');
+		expect(role('D', 'Am')).toBe('outside subdominant');
+		expect(role('A', 'Am')).toBe('outside tonic');
+	});
+
+	it('reads secondary dominants as tension', () => {
+		expect(role('D7', 'C')).toBe('outside dominant');
+		expect(role('E', 'C')).toBe('outside dominant');
+		expect(role('C7', 'C')).toBe('outside dominant');
+		expect(role('A7', 'Am')).toBe('outside dominant');
+		expect(role('B7', 'Am')).toBe('outside dominant');
+	});
+
+	it('knows the usual borrowed roots', () => {
+		expect(role('Bb', 'C')).toBe('outside subdominant');
+		expect(role('Ab', 'C')).toBe('outside subdominant');
+		expect(role('Eb', 'C')).toBe('outside tonic');
+		expect(role('Bb', 'Am')).toBe('outside subdominant');
+	});
+
+	it('has nothing to say about the rest', () => {
+		expect(role('F#', 'C')).toBeUndefined();
+		expect(role('C#m', 'Am')).toBeUndefined();
 	});
 });

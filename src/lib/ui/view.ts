@@ -1,5 +1,5 @@
 import type { ChordSymbol } from '#lib/core/chord.js';
-import { chordFunction, type HarmonicFunction } from '#lib/core/function.js';
+import { chordRole } from '#lib/core/function.js';
 import type { Bar, BarItem, Song } from '#lib/core/parse.js';
 import { chordLabel, type ChordLabel, type Key, transposeChord } from '#lib/core/key.js';
 
@@ -26,14 +26,18 @@ export function itemChord(item: BarItem, view: View): ChordSymbol | undefined {
 	return transposeChord(item.chord, view.written, view.shown);
 }
 
-/** The function to mark a chord with, if the view marks functions and the chord has one. */
-export function itemFunction(item: BarItem, view: View): HarmonicFunction | undefined {
+/**
+ * The classes that mark a chord with its function ('dominant', or 'dominant outside' for a chord
+ * from outside the key), if the view marks functions and the chord has one.
+ */
+export function itemFunction(item: BarItem, view: View): string | undefined {
 	if (!view.functions || !item.chord || !view.written) return undefined;
-	return chordFunction(item.chord, view.written);
+	const role = chordRole(item.chord, view.written);
+	return role && role.function + (role.outside ? ' outside' : '');
 }
 
 /** The function of a whole bar, when all its chords share one: what a '%' after it repeats. */
-export function barFunction(bar: Bar | undefined, view: View): HarmonicFunction | undefined {
+export function barFunction(bar: Bar | undefined, view: View): string | undefined {
 	const functions = new Set(bar?.items.map((item) => itemFunction(item, view)));
 	return functions.size === 1 ? [...functions][0] : undefined;
 }

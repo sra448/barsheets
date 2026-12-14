@@ -21,6 +21,7 @@
 			<li class="tonic">home</li>
 			<li class="subdominant">away</li>
 			<li class="dominant">tension</li>
+			<li class="outside">thin: from outside the key</li>
 		</ul>
 	{/if}
 </div>
@@ -61,6 +62,11 @@
 		text-decoration-thickness: 7px;
 		text-underline-offset: -3px;
 		text-decoration-skip-ink: none;
+	}
+
+	ul li.outside {
+		color: var(--text-muted);
+		text-decoration: none;
 	}
 
 	ol li {

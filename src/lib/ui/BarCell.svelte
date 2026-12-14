@@ -143,6 +143,13 @@
 		text-decoration-skip-ink: none;
 	}
 
+	/* A chord from outside the key that still does one of the three jobs: a paler, thinner line. */
+	.outside {
+		text-decoration-color: color-mix(in oklch, var(--function) 55%, var(--card));
+		text-decoration-thickness: 0.16em;
+		text-underline-offset: -0.02em;
+	}
+
 	.note {
 		overflow: hidden;
 		color: var(--text-muted);
