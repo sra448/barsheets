@@ -26,7 +26,7 @@
 		written: song?.key,
 		shown,
 		numbers: prefs.numbers,
-		functions: prefs.functions
+		functions: true
 	});
 	const bars = $derived(song ? buildTimeline(song).bars.length : 0);
 
@@ -117,16 +117,6 @@
 					>
 						1 4 5 numbers
 					</button>
-					<button
-						class="btn"
-						class:on={prefs.functions}
-						type="button"
-						aria-pressed={prefs.functions}
-						title="Mark each chord by what it does in the key"
-						onclick={() => (prefs.functions = !prefs.functions)}
-					>
-						Functions
-					</button>
 				{/if}
 				<a class="btn" href={resolve('/song/[id]/edit', { id })}>Edit</a>
 				<a class="btn primary" href={resolve('/song/[id]/play', { id })}>Play</a>
@@ -147,7 +137,7 @@
 		</main>
 
 		{#if shown && song.sections.length > 0}
-			<ScaleLine key={shown} functions={prefs.functions} />
+			<ScaleLine key={shown} />
 		{/if}
 
 		<ChordCard chord={lookedUp} onclose={() => (lookedUp = undefined)} />

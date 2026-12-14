@@ -49,7 +49,7 @@ The red of the editor's error strip (`#FCA5A5` on `surface`) is the only colour 
 
 ## Function colours
 
-The optional function lines under chords use three hues the palette does not have, so they cannot be mistaken for section colours: blue for tonic, violet for subdominant, red for dominant. They are defined once in `app.css` (`--function`). Like the error red, they are from outside the palette.
+The function lines under chords use three hues the palette does not have, so they cannot be mistaken for section colours: blue for tonic, violet for subdominant, red for dominant. They are defined once in `app.css` (`--function`). Like the error red, they are from outside the palette.
 
 ## Section colours
 
