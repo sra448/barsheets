@@ -22,9 +22,9 @@
 	.flow {
 		display: flex;
 		align-items: center;
-		gap: 12px;
-		min-height: 44px;
-		padding: 8px 14px;
+		gap: 16px;
+		min-height: 56px;
+		padding: 10px 16px;
 		border-radius: 10px;
 		background: var(--strip);
 	}
@@ -32,7 +32,7 @@
 	ol {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--gap);
+		gap: 8px;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -42,14 +42,14 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		min-width: 30px;
-		height: 28px;
-		padding: 0 6px;
-		border-radius: 6px;
+		min-width: 38px;
+		height: 36px;
+		padding: 0 8px;
+		border-radius: 8px;
 		background: var(--section);
 		color: var(--on-section);
 		font-family: var(--font-display);
-		font-size: 14px;
+		font-size: 18px;
 		font-weight: 600;
 	}
 </style>
