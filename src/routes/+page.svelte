@@ -105,7 +105,12 @@
 			{#each found as { stored, song } (stored.id)}
 				<li>
 					<a class="song" href={resolve('/song/[id]', { id: stored.id })}>
-						<span class="title">{song.title ?? 'Untitled'}</span>
+						<span class="name">
+							<span class="title">{song.title ?? 'Untitled'}</span>
+							{#if song.headers.artist}
+								<span class="artist">{song.headers.artist}</span>
+							{/if}
+						</span>
 						<span class="facts">
 							{[song.key && formatKey(song.key), song.tempo && `${song.tempo} bpm`]
 								.filter(Boolean)
@@ -113,7 +118,7 @@
 						</span>
 					</a>
 					<button
-						class="btn"
+						class="btn delete"
 						type="button"
 						aria-label="Delete {song.title ?? 'Untitled'}"
 						onclick={() => remove(stored.id, song.title ?? 'Untitled')}
@@ -132,28 +137,37 @@
 	.screen {
 		display: flex;
 		flex-direction: column;
-		gap: 18px;
-		max-width: 860px;
+		gap: 22px;
+		max-width: 980px;
 		margin: 0 auto;
 		padding: var(--page-pad);
 	}
 
+	h1 {
+		font-size: clamp(28px, 3.6vw, 40px);
+	}
+
+	.subtitle {
+		font-size: 17px;
+	}
+
 	.notice {
 		margin: 0;
-		padding: 10px 14px;
+		padding: 12px 16px;
+		font-size: 17px;
 		border-radius: 10px;
 		background: var(--strip);
 	}
 
 	.search {
-		height: 44px;
-		padding: 0 14px;
+		height: 56px;
+		padding: 0 18px;
 		border: 1px solid var(--border);
 		border-radius: var(--radius);
 		background: var(--card);
 		color: var(--text);
 		font: inherit;
-		font-size: 15px;
+		font-size: 19px;
 	}
 
 	.empty {
@@ -161,8 +175,9 @@
 		flex-direction: column;
 		align-items: flex-start;
 		gap: 12px;
-		max-width: 520px;
+		max-width: 620px;
 		color: var(--text-muted);
+		font-size: 18px;
 		line-height: 1.5;
 	}
 
@@ -173,7 +188,7 @@
 	ul {
 		display: flex;
 		flex-direction: column;
-		gap: var(--gap);
+		gap: 8px;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -181,7 +196,7 @@
 
 	li {
 		display: flex;
-		gap: var(--gap);
+		gap: 8px;
 	}
 
 	.song {
@@ -191,8 +206,8 @@
 		justify-content: space-between;
 		gap: 12px;
 		min-width: 0;
-		min-height: 44px;
-		padding: 10px 14px;
+		min-height: 68px;
+		padding: 14px 20px;
 		border: 1px solid var(--border);
 		border-radius: var(--radius);
 		background: var(--card);
@@ -204,9 +219,24 @@
 		border-color: var(--select);
 	}
 
+	.name {
+		display: flex;
+		align-items: baseline;
+		gap: 14px;
+		min-width: 0;
+	}
+
 	.title {
 		overflow: hidden;
-		font: 600 18px var(--font-display);
+		font: 600 26px var(--font-display);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.artist {
+		overflow: hidden;
+		color: var(--text-muted);
+		font-size: 18px;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
@@ -214,6 +244,50 @@
 	.facts {
 		flex-shrink: 0;
 		color: var(--text-muted);
+		font-size: 19px;
+		font-weight: 500;
+	}
+
+	.delete {
+		height: auto;
+		padding: 0 20px;
+		color: var(--text-muted);
+		font-size: 16px;
+	}
+
+	.none {
+		font-size: 18px;
+	}
+
+	/* On a narrow screen a song's row stacks: title, artist, then key and tempo. */
+	@media (max-width: 640px) {
+		.song,
+		.name {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 2px;
+		}
+
+		.song {
+			padding: 12px 16px;
+		}
+
+		.title,
+		.artist {
+			max-width: 100%;
+		}
+
+		.title {
+			font-size: 22px;
+		}
+
+		.name {
+			max-width: 100%;
+		}
+
+		.delete {
+			padding: 0 14px;
+		}
 	}
 
 	.none {

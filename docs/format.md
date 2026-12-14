@@ -51,7 +51,7 @@ Header lines are `name: value` pairs. Several pairs may share a line, separated 
 | `time`  | no       | Time signature. Defaults to `4/4`.                                                                                    | `time: 3/4`           |
 | `flow`  | no       | Order in which sections are played, as section ids separated by spaces. Defaults to each section once, in file order. | `flow: I V V C`       |
 
-Unknown header names are kept and ignored, so the format can grow.
+Unknown header names are kept and ignored, so the format can grow. One of them is already shown: `artist` appears beside the title in the song list.
 
 ### Sections
 
