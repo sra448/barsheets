@@ -22,3 +22,6 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Barsheets of real songs stay on this machine: they are not ours to publish.
+/songs
