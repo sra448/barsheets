@@ -230,6 +230,7 @@
 		--section-gap: calc(16px * var(--scale));
 		flex: 1;
 		min-height: 0;
+		margin-top: 8px; /* a little more air under the flow strip */
 		overflow-y: auto;
 	}
 
