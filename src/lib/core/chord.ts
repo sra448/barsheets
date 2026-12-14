@@ -44,9 +44,27 @@ export function parseChord(text: string): ChordSymbol | undefined {
 	return chord;
 }
 
-/** Renders a chord symbol for display, with proper accidental glyphs on root and bass. */
+/**
+ * The compact way to show a quality, whatever way it was typed: Δ for a major seventh, + for
+ * augmented, ° for diminished, ø for half-diminished, and 'sus' for 'sus4'. Display only.
+ */
+export function shortQuality(quality: string): string {
+	if (/^(?:m|min|-)7\(?[b♭]5\)?$/u.test(quality) || quality === 'ø7') return 'ø';
+	return quality
+		.replace(/^min/u, 'm')
+		.replace(/\(?(?:maj|Maj|M|Δ)(7|9|11|13)\)?/u, 'Δ$1')
+		.replace(/^(?:maj|Maj|M)$/u, '')
+		.replace(/^aug/u, '+')
+		.replace(/^dim/u, '°')
+		.replace(/sus4(?![a-z])/u, 'sus');
+}
+
+/**
+ * Renders a chord symbol for display, with proper accidental glyphs on root and bass and the
+ * quality in its compact form.
+ */
 export function formatChord({ root, quality, bass }: ChordSymbol): string {
-	return format(root) + quality + (bass ? '/' + format(bass) : '');
+	return format(root) + shortQuality(quality) + (bass ? '/' + format(bass) : '');
 }
 
 /** Writes a pitch class the way the text format spells it ('Fs' → 'F#'). */

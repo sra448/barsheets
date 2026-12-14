@@ -101,7 +101,7 @@ bass        / followed by a note: /E, /Bb
 
 Examples: `C`, `F#m7`, `Bbmaj7`, `G/B`, `Am/G`, `Esus4`.
 
-The parser only needs to understand root and bass, because those are what transposing changes. The quality is kept as written.
+The parser only needs to understand root and bass, because those are what transposing changes. The quality is kept as written in the text. On screen it is shown in a compact form, however it was typed: `Δ7` for `maj7`, `+` for `aug`, `°` for `dim`, `ø` for `m7b5`, `sus` for `sus4`. Minor stays `m`.
 
 ## Parsing rules
 

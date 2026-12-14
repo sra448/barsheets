@@ -77,11 +77,11 @@ describe('transposeChord', () => {
 	it('keeps chromatic chords chromatic', () => {
 		expect(label('Bb', 'C', 'D')).toBe('C');
 		expect(label('Ab', 'C', 'E')).toBe('C');
-		expect(label('F#dim', 'C', 'F')).toBe('Bdim');
+		expect(label('F#dim', 'C', 'F')).toBe('B°');
 	});
 
 	it('never writes a double accidental', () => {
-		expect(label('G#dim', 'Am', 'G♯m')).toBe('Gdim');
+		expect(label('G#dim', 'Am', 'G♯m')).toBe('G°');
 		expect(label('Db', 'C', 'D♭')).toBe('D');
 	});
 
@@ -97,7 +97,7 @@ describe('numbers', () => {
 		expect(label('G7', 'C', 'C', true)).toBe('57');
 		expect(label('Am', 'C', 'C', true)).toBe('6m');
 		expect(label('Bb', 'C', 'C', true)).toBe('♭7');
-		expect(label('F#dim', 'C', 'C', true)).toBe('♯4dim');
+		expect(label('F#dim', 'C', 'C', true)).toBe('♯4°');
 		expect(label('G/B', 'C', 'C', true)).toBe('5/7');
 	});
 

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { type ChordSymbol, formatChord } from '#lib/core/chord.js';
-	import { chordNotes, semitoneOf } from '#lib/core/notes.js';
+	import { chordName, chordNotes, semitoneOf } from '#lib/core/notes.js';
 	import { format } from '#lib/theory/index.js';
 	import Keyboard from './Keyboard.svelte';
 
@@ -20,6 +20,8 @@
 	});
 
 	const tones = $derived(chord ? chordNotes(chord) : undefined);
+	// The chart writes chords short ('BΔ7', 'Bsus'); the card says the name in full.
+	const name = $derived(chord ? chordName(chord) : undefined);
 	// A bass note that the chord does not have anyway is one more note to play.
 	const bass = $derived(chord?.bass && chord.bass !== chord.root ? chord.bass : undefined);
 
@@ -47,7 +49,12 @@
 	{#if chord}
 		<div class="card">
 			<header>
-				<h2>{formatChord(chord)}</h2>
+				<div class="names">
+					<h2>{formatChord(chord)}</h2>
+					{#if name}
+						<p class="name">{name}</p>
+					{/if}
+				</div>
 				<button class="btn square" type="button" aria-label="Close" onclick={() => dialog?.close()}>
 					×
 				</button>
@@ -112,6 +119,20 @@
 	h2 {
 		margin: 0;
 		font: 700 40px/1.1 var(--font-display);
+	}
+
+	.names {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 2px 16px;
+		min-width: 0;
+	}
+
+	.name {
+		color: var(--text-muted);
+		font-size: 21px;
+		font-weight: 500;
 	}
 
 	ol {

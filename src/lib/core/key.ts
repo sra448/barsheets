@@ -12,7 +12,7 @@ import {
 	transposeSemitones
 } from '../theory/index.js';
 import { wrapIndex } from '../utils.js';
-import { type ChordSymbol, noteToText, parseNote } from './chord.js';
+import { type ChordSymbol, noteToText, parseNote, shortQuality } from './chord.js';
 
 // KEYS
 
@@ -125,7 +125,7 @@ export function noteNumber(pitchClass: PitchClass, key: Key): string {
 
 // LABELS
 
-/** A chord as a view shows it: root and bass already rendered, quality as written. */
+/** A chord as a view shows it: root and bass already rendered, quality in its compact form. */
 export type ChordLabel = {
 	root: string;
 	quality: string;
@@ -145,10 +145,14 @@ export function chordLabel(
 	if (numbers && written) {
 		return {
 			root: noteNumber(chord.root, written),
-			quality: chord.quality,
+			quality: shortQuality(chord.quality),
 			...(chord.bass ? { bass: noteNumber(chord.bass, written) } : {})
 		};
 	}
 	const { root, quality, bass } = written && shown ? transposeChord(chord, written, shown) : chord;
-	return { root: format(root), quality, ...(bass ? { bass: format(bass) } : {}) };
+	return {
+		root: format(root),
+		quality: shortQuality(quality),
+		...(bass ? { bass: format(bass) } : {})
+	};
 }
