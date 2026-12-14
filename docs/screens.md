@@ -15,7 +15,7 @@ The whole song on one screen. This is the default view of a song.
 - **Sections:** each section once, in two columns. A section has a coloured id badge, its name, the lyric cue, and a repeat marker (`×2`) when its rows repeat.
 - **Bars:** four per line. A bar shows its chord in large type; a split bar shows its chords spread across the cell; the note sits below in small type. `%` is shown as written.
 
-The aim is no scrolling and big text. The bars grow until the song fills the screen. If a song does not fit, the bars shrink first; scrolling is the fallback, and a chart that scrolls goes back to a readable size. A bar whose chords are too wide for it gets smaller chords on its own, so one crowded bar does not shrink the whole chart.
+The aim is no scrolling and big text. The bars grow until the song takes about nine tenths of the room, so the chart is big without being crammed. If a song does not fit, the bars shrink first; scrolling is the fallback, and a chart that scrolls goes back to a readable size. A bar whose chords are too wide for it gets smaller chords on its own, so one crowded bar does not shrink the whole chart.
 
 At the bottom, less prominent than the chart, a line shows the scale of the key: each note with its step number (`1 A  2 B  3 C …`). It follows the transposition, and it tells what the numbers stand for when the chart shows numbers. A minor key shows its natural minor scale.
 

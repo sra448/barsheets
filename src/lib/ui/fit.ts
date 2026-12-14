@@ -3,6 +3,8 @@
 
 const SMALLEST = 0.55;
 const LARGEST = 2.2;
+/** How much of the room a growing chart takes. */
+const EASE = 0.9;
 /** When even the smallest size does not fit, the chart scrolls anyway, so it may as well be readable. */
 const SCROLLING = 0.8;
 
@@ -28,6 +30,8 @@ export function fitChart(container: HTMLElement): void {
 			else tooBig = middle;
 		}
 	}
+	// A chart that has room to grow stops a little short of the edges: big, but not crammed.
+	if (scale > 1) scale = Math.max(1, scale * EASE);
 	fits(scale);
 
 	// Measure every bar before changing any, so the browser lays the chart out only once.
