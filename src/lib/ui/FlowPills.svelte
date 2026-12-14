@@ -41,10 +41,14 @@
 		background: var(--strip);
 	}
 
+	.label {
+		font-size: 14px;
+	}
+
 	.facts {
 		margin-left: auto;
 		color: var(--text-muted);
-		font-size: 15px;
+		font-size: 18px;
 		font-weight: 500;
 		white-space: nowrap;
 	}
