@@ -1,16 +1,16 @@
 # Design tokens
 
-Colour carries meaning in a chart: section colours, chord functions, the current bar. So the app itself is nearly grey. Its surfaces, borders and text keep only a trace of the sea-green hue, and the palette colours ("Tropical Sunrise") appear only where they say something.
+Colour carries meaning in a chart: chord functions and the current bar. So the app itself is nearly grey. Its surfaces, borders and text keep only a trace of the sea-green hue, and the palette colours ("Tropical Sunrise") appear only where they say something.
 
 ## Palette
 
-| Name            | Hex       | Used for                                                           |
-| --------------- | --------- | ------------------------------------------------------------------ |
-| Amber Glow      | `#ff9f1c` | Section colour; current bar, position and tap button in stage mode |
-| Honey Bronze    | `#ffbf69` | Section colour; notes in the text editor                           |
-| White           | `#ffffff` | Bar cards                                                          |
-| Frozen Water    | `#cbf3f0` | Not used at the moment                                             |
-| Light Sea Green | `#2ec4b6` | Section colour; header names in the text editor                    |
+| Name            | Hex       | Used for                                                   |
+| --------------- | --------- | ---------------------------------------------------------- |
+| Amber Glow      | `#ff9f1c` | Current bar, position and tap button in stage mode         |
+| Honey Bronze    | `#ffbf69` | Notes in the text editor                                   |
+| White           | `#ffffff` | Bar cards                                                  |
+| Frozen Water    | `#cbf3f0` | Not used at the moment                                     |
+| Light Sea Green | `#2ec4b6` | Header names in the text editor; source of the neutral hue |
 
 ## Neutral colours
 
@@ -49,21 +49,19 @@ The red of the editor's error strip (`#FCA5A5` on `surface`) is the only colour 
 
 ## Function colours
 
-The function lines under chords use three hues the palette does not have, so they cannot be mistaken for section colours: blue for tonic, violet for subdominant, red for dominant. They are defined once in `app.css` (`--function`). Like the error red, they are from outside the palette.
+The function lines under chords use three hues the palette does not have, so they stand apart from the amber of stage mode: blue for tonic, violet for subdominant, red for dominant. They are defined once in `app.css` (`--function`). Like the error red, they are from outside the palette.
 
-## Section colours
+## Sections
 
-Badges and flow pills take the colour of their section, so the shape of a song is readable from the colours alone. The colours are soft tints of the palette with dark letters (`text`), so they fit the near-grey app and do not compete with the chords.
+Badges and flow pills have no colour of their own, so the function lines are the only colour on a chart. Sections differ in weight instead, which keeps the shape of a song readable from the flow strip at a glance.
 
-| Section      | Background               |
-| ------------ | ------------------------ |
-| Intro, Outro | Neutral grey             |
-| Verse        | Light sea green          |
-| Pre-chorus   | Pale honey               |
-| Chorus       | Soft amber               |
-| Bridge       | Sea green, a step darker |
+| Section          | Badge and flow pill       |
+| ---------------- | ------------------------- |
+| Chorus           | Solid, in the text colour |
+| Verse            | Grey fill                 |
+| Every other part | Outline only              |
 
-Verse and bridge share a hue and differ in lightness only. Sections with other ids cycle through the list.
+The weight goes by the section's name. The three looks are built from the text and card colours, so they turn around by themselves on a dark page.
 
 ## Contrast rules
 

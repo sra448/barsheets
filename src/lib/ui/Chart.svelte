@@ -30,7 +30,7 @@
 <div class="chart" class:two={columns === 2}>
 	{#each song.sections as section (section)}
 		<section>
-			<SectionHead {song} {section} />
+			<SectionHead {section} />
 			{#if section.rows.length > 0}
 				<div class="bars">
 					{#each section.rows as row (row)}

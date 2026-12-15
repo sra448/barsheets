@@ -1,13 +1,12 @@
 <script lang="ts">
-	import type { Section, Song } from '#lib/core/parse.js';
+	import type { Section } from '#lib/core/parse.js';
 	import { sectionKind } from '#lib/core/sections.js';
 
 	type Props = {
-		song: Song;
 		section: Section;
 	};
 
-	let { song, section }: Props = $props();
+	let { section }: Props = $props();
 
 	// A cue is the start of the lyrics unless it says something else ("instrumental").
 	const cue = $derived(
@@ -16,7 +15,7 @@
 </script>
 
 <div class="head">
-	<div class="badge kind-{sectionKind(song, section)}">{section.id}</div>
+	<div class="badge kind-{sectionKind(section)}">{section.id}</div>
 	<div class="name">{section.name}</div>
 	{#if cue}
 		<div class="cue">{cue}</div>
@@ -42,6 +41,7 @@
 		padding: 0 5px;
 		border-radius: 6px;
 		background: var(--section);
+		box-shadow: inset 0 0 0 1.5px var(--section-edge);
 		color: var(--on-section);
 		font-family: var(--font-display);
 		font-size: calc(var(--badge-size, 24px) * 0.55);

@@ -20,7 +20,7 @@
 		<div class="label">Flow</div>
 		<ol>
 			{#each steps as section, i (i)}
-				<li class="kind-{sectionKind(song, section)}" title={section.name}>{section.id}</li>
+				<li class="kind-{sectionKind(section)}" title={section.name}>{section.id}</li>
 			{/each}
 		</ol>
 	{/if}
@@ -71,6 +71,7 @@
 		padding: 0 8px;
 		border-radius: 8px;
 		background: var(--section);
+		box-shadow: inset 0 0 0 1.5px var(--section-edge);
 		color: var(--on-section);
 		font-family: var(--font-display);
 		font-size: 18px;

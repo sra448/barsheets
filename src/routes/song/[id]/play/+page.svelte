@@ -194,7 +194,7 @@
 			</nav>
 
 			<main>
-				<SectionHead {song} section={step.section} />
+				<SectionHead section={step.section} />
 				<div class="bars" style:--rows={Math.ceil(stepBars.length / 4)}>
 					{#each stepBars as played (played.index)}
 						{@const isCurrent = played.index === current.index}

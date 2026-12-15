@@ -11,8 +11,8 @@ Markup: [sketches/1-chart-view.html](sketches/1-chart-view.html)
 The whole song on one screen. This is the default view of a song.
 
 - **Header:** a button back to the song list; the title, large; transpose down / current key / transpose up; a toggle between letter chords and numbers; Edit; Play (opens stage mode).
-- **Flow strip:** one pill per step of the flow, coloured by section. At its far end: key, tempo, time signature and bar count.
-- **Sections:** each section once, in two columns. A section has a coloured id badge, its name, the lyric cue, and a repeat marker (`×2`) when its rows repeat.
+- **Flow strip:** one pill per step of the flow, weighted by section (chorus solid, verse grey, the rest outlined). At its far end: key, tempo, time signature and bar count.
+- **Sections:** each section once, in two columns. A section has an id badge of the same weight, its name, the lyric cue, and a repeat marker (`×2`) when its rows repeat.
 - **Bars:** four per line. A bar shows its chord in large type; a split bar shows its chords spread across the cell; the note sits below in small type. `%` is shown as written.
 
 The aim is no scrolling and big text. The bars grow until the song takes about nine tenths of the room, so the chart is big without being crammed. If a song does not fit, the bars shrink first; scrolling is the fallback, and a chart that scrolls goes back to a readable size. A bar whose chords are too wide for it gets smaller chords on its own, so one crowded bar does not shrink the whole chart.

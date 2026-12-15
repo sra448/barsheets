@@ -1,5 +1,5 @@
 /* DESIGN TOKENS — see docs/design.md.
-   Colour carries meaning in a chart (sections, chord functions, the current bar), so the app
+   Colour carries meaning in a chart (chord functions, the current bar), so the app
    itself stays out of the way: every surface, border and text colour is a near-grey that keeps
    only a trace of the sea-green hue. The five palette colours are the only fixed values. */
 :root {
@@ -65,29 +65,23 @@
 	--on-action: var(--page);
 }
 
-/* SECTION COLOURS — badges and flow pills take the colour of their section: soft tints of the
-   palette with dark letters, so they tell sections apart without shouting. */
-.kind-edge,
-.kind-verse,
-.kind-pre,
-.kind-chorus,
-.kind-bridge {
-	--on-section: var(--ink);
-}
-.kind-edge {
-	--section: oklch(from var(--sea-green) 0.87 0.012 h);
+/* SECTIONS — badges and flow pills have no colour of their own. They differ in weight: the
+   chorus is solid, a verse is a grey fill, every other part an outline. Built from the text and
+   card colours, so they turn around by themselves on a dark page. */
+.kind-chorus {
+	--section: var(--text);
+	--section-edge: transparent;
+	--on-section: var(--card);
 }
 .kind-verse {
-	--section: oklch(from var(--sea-green) 0.9 0.07 h);
+	--section: color-mix(in oklch, var(--text) 20%, var(--card));
+	--section-edge: transparent;
+	--on-section: var(--text);
 }
-.kind-pre {
-	--section: oklch(from var(--honey-bronze) 0.93 0.07 h);
-}
-.kind-chorus {
-	--section: oklch(from var(--amber-glow) 0.86 0.12 h);
-}
-.kind-bridge {
-	--section: oklch(from var(--sea-green) 0.78 0.08 h);
+.kind-other {
+	--section: transparent;
+	--section-edge: color-mix(in oklch, var(--text) 32%, var(--card));
+	--on-section: var(--text);
 }
 
 /* FUNCTION COLOURS — what a chord does in its key. Hues the sections do not use. */
