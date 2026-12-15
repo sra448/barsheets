@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { NEW_SONG } from '#lib/core/example.js';
-	import { fileName } from '#lib/core/files.js';
+	import { fileName, tidy } from '#lib/core/files.js';
 	import { barAt, lineAndColumn, parse, problemsByLine } from '#lib/core/parse.js';
 	import { download, songStore } from '#lib/songs.svelte.js';
 	import Chart from '#lib/ui/Chart.svelte';
@@ -56,7 +56,7 @@
 		const untouched = stored.text.trim() === '' || stored.text === NEW_SONG;
 		if (!untouched && !confirm('Replace the whole text of this song with the clipboard?')) return;
 		notice = '';
-		setText(text.replace(/\r\n/g, '\n'));
+		setText(tidy(text));
 		cursor = 0;
 	}
 </script>

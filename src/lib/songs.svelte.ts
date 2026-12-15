@@ -1,4 +1,4 @@
-import { splitSongs } from './core/files.js';
+import { splitSongs, tidy } from './core/files.js';
 
 // Songs live in this browser's IndexedDB and nowhere else. A stored song is its text plus the
 // little that is not part of the chart: how far the player has transposed it.
@@ -45,6 +45,13 @@ let failure = $state<string>();
 const loading = run('readonly', (store) => store.getAll() as IDBRequest<StoredSong[]>)
 	.then((stored) => {
 		songs.push(...stored);
+		// Songs pasted in before pasting tidied them may still carry indented lines.
+		for (const song of songs) {
+			const tidied = tidy(song.text);
+			if (tidied === song.text) continue;
+			song.text = tidied;
+			persist(song);
+		}
 	})
 	.catch((error: unknown) => {
 		failure = error instanceof Error ? error.message : String(error);
@@ -120,7 +127,7 @@ export function download(name: string, text: string): void {
 export function importSongs(texts: string[]): number {
 	let added = 0;
 	for (const text of texts.flatMap(splitSongs)) {
-		if (songStore.all.some((song) => song.text.trim() === text.trim())) continue;
+		if (songStore.all.some((song) => tidy(song.text).trim() === text.trim())) continue;
 		songStore.create(text);
 		added++;
 	}

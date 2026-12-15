@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { EXAMPLE_SONG, NEW_SONG } from './example.js';
-import { barsheetsIn, fileName, joinSongs, splitSongs } from './files.js';
+import { barsheetsIn, fileName, joinSongs, splitSongs, tidy } from './files.js';
 import { parse } from './parse.js';
 
 describe('song files', () => {
@@ -41,5 +41,26 @@ describe('barsheetsIn', () => {
 		expect(barsheetsIn('Dear all,\n\nrehearsal is on Thursday | bring cables.\n\nFlo')).toEqual([]);
 		expect(barsheetsIn('const a = b | c;\nconst d = e | f;\n')).toEqual([]);
 		expect(barsheetsIn('| Name | Age |\n| --- | --- |\n| Ann | 31 |\n')).toEqual([]);
+	});
+});
+
+describe('tidy', () => {
+	it('takes the spaces off the start and end of every line', () => {
+		expect(tidy('  title: A\n\t[V] Verse  \n   | C | G |\n')).toBe(
+			'title: A\n[V] Verse\n| C | G |\n'
+		);
+	});
+
+	it('keeps the spaces inside a line and the empty lines', () => {
+		expect(tidy('key: Am  tempo: 92\n\n| Am "pads only" | F |\n')).toBe(
+			'key: Am  tempo: 92\n\n| Am "pads only" | F |\n'
+		);
+	});
+
+	it('tidies each song of an indented backup', () => {
+		const indented = joinSongs([EXAMPLE_SONG, NEW_SONG]).replace(/^/gm, '    ');
+		expect(splitSongs(indented)).toEqual(
+			[EXAMPLE_SONG, NEW_SONG].map((song) => song.trim() + '\n')
+		);
 	});
 });

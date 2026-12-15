@@ -5,9 +5,17 @@ import { parse, type Song, writtenBars } from './parse.js';
 // In a file holding several songs, a line of dashes ends one song and starts the next.
 const SEPARATOR = /^\s*-{3,}\s*$/m;
 
-/** Splits the text of a file into its songs. */
+/**
+ * A song's text without what copying tends to add: Windows line ends, and spaces or tabs at the
+ * start and end of lines. Neither means anything in a barsheet.
+ */
+export function tidy(text: string): string {
+	return text.replace(/\r\n?/g, '\n').replace(/^[ \t\u00a0]+|[ \t\u00a0]+$/gm, '');
+}
+
+/** Splits the text of a file into its songs, each tidied. */
 export function splitSongs(text: string): string[] {
-	return text
+	return tidy(text)
 		.split(SEPARATOR)
 		.map((song) => song.trim())
 		.filter((song) => song !== '')
@@ -30,7 +38,7 @@ export function isBarsheet(text: string): boolean {
 
 /** The barsheets in a text, which may hold several songs; empty when it is something else. */
 export function barsheetsIn(text: string): string[] {
-	return splitSongs(text.replace(/\r\n/g, '\n')).filter(isBarsheet);
+	return splitSongs(text).filter(isBarsheet);
 }
 
 /** Joins songs into the text of one backup file. */
