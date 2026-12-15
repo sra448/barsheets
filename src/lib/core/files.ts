@@ -1,4 +1,4 @@
-import type { Song } from './parse.js';
+import { parse, type Song, writtenBars } from './parse.js';
 
 // FILES
 
@@ -12,6 +12,25 @@ export function splitSongs(text: string): string[] {
 		.map((song) => song.trim())
 		.filter((song) => song !== '')
 		.map((song) => song + '\n');
+}
+
+/**
+ * Whether a text reads as a barsheet rather than as something else that happens to be on the
+ * clipboard: it has bars with chords in them, and little that the parser cannot place.
+ */
+export function isBarsheet(text: string): boolean {
+	const song = parse(text);
+	const bars = writtenBars(song);
+	const chords = bars.filter((bar) => bar.items.some((item) => item.chord)).length;
+	const lines = text.split('\n').filter((line) => line.trim() !== '').length;
+	return (
+		bars.length >= 2 && chords * 2 >= bars.length && song.problems.length <= Math.max(1, lines / 4)
+	);
+}
+
+/** The barsheets in a text, which may hold several songs; empty when it is something else. */
+export function barsheetsIn(text: string): string[] {
+	return splitSongs(text.replace(/\r\n/g, '\n')).filter(isBarsheet);
 }
 
 /** Joins songs into the text of one backup file. */

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { EXAMPLE_SONG, NEW_SONG } from './example.js';
-import { fileName, joinSongs, splitSongs } from './files.js';
+import { barsheetsIn, fileName, joinSongs, splitSongs } from './files.js';
 import { parse } from './parse.js';
 
 describe('song files', () => {
@@ -18,5 +18,28 @@ describe('song files', () => {
 		expect(fileName(parse(EXAMPLE_SONG))).toBe('example-song.txt');
 		expect(fileName(parse('title: Où est-ce? (live)'))).toBe('ou-est-ce-live.txt');
 		expect(fileName(parse(''))).toBe('barsheet.txt');
+	});
+});
+
+describe('barsheetsIn', () => {
+	it('finds a barsheet', () => {
+		expect(barsheetsIn(EXAMPLE_SONG)).toHaveLength(1);
+		expect(barsheetsIn('title: Two bars\n\n[A] Verse\n| C | G |\n')).toHaveLength(1);
+	});
+
+	it('finds each song of a backup', () => {
+		expect(barsheetsIn(joinSongs([EXAMPLE_SONG, EXAMPLE_SONG]))).toHaveLength(2);
+	});
+
+	it('reads Windows line ends', () => {
+		expect(barsheetsIn(EXAMPLE_SONG.replace(/\n/g, '\r\n'))).toHaveLength(1);
+	});
+
+	it('leaves other text alone', () => {
+		expect(barsheetsIn('')).toEqual([]);
+		expect(barsheetsIn('https://example.com/some/page')).toEqual([]);
+		expect(barsheetsIn('Dear all,\n\nrehearsal is on Thursday | bring cables.\n\nFlo')).toEqual([]);
+		expect(barsheetsIn('const a = b | c;\nconst d = e | f;\n')).toEqual([]);
+		expect(barsheetsIn('| Name | Age |\n| --- | --- |\n| Ann | 31 |\n')).toEqual([]);
 	});
 });

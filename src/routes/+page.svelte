@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { EXAMPLE_SONG, NEW_SONG } from '#lib/core/example.js';
-	import { joinSongs } from '#lib/core/files.js';
+	import { barsheetsIn, joinSongs } from '#lib/core/files.js';
 	import { formatKey } from '#lib/core/key.js';
 	import { parse } from '#lib/core/parse.js';
 	import { prefs } from '#lib/prefs.svelte.js';
@@ -37,6 +37,66 @@
 		if (files) files.value = '';
 	}
 
+	// CLIPBOARD
+
+	// Barsheets found on the clipboard that are not among the songs yet, offered in a banner.
+	let offered = $state<string[]>([]);
+	let seen = '';
+	let declined = '';
+
+	const isNew = (text: string) => !songStore.all.some((song) => song.text.trim() === text.trim());
+	const titleOf = (text: string) => parse(text).title ?? 'Untitled';
+
+	async function add(texts: string[]) {
+		const created = texts.filter(isNew).map((text) => songStore.create(text));
+		offered = [];
+		if (created.length === 1) await goto(resolve('/song/[id]', { id: created[0].id }));
+		else notice = `Added ${created.length} songs.`;
+	}
+
+	async function paste() {
+		let text: string;
+		try {
+			text = await navigator.clipboard.readText();
+		} catch {
+			notice = 'The browser did not allow reading the clipboard.';
+			return;
+		}
+		const found = barsheetsIn(text);
+		const fresh = found.filter(isNew);
+		if (found.length === 0) notice = 'The clipboard does not hold a barsheet.';
+		else if (fresh.length === 0) notice = 'That barsheet is among your songs already.';
+		else await add(fresh);
+	}
+
+	/**
+	 * Looks at the clipboard without being asked, which only some browsers allow and only once
+	 * the player has said yes to it. Everywhere else the Paste button does the same on a tap.
+	 */
+	async function peek() {
+		try {
+			const allowed = await navigator.permissions.query({
+				name: 'clipboard-read' as PermissionName
+			});
+			if (allowed.state !== 'granted' || !document.hasFocus()) return;
+			const text = await navigator.clipboard.readText();
+			seen = text;
+			offered = text === declined ? [] : barsheetsIn(text).filter(isNew);
+		} catch {
+			// No such permission in this browser: nothing to offer.
+		}
+	}
+
+	// "Not now" holds for what is on the clipboard at that moment, not for what comes after.
+	function decline() {
+		declined = seen;
+		offered = [];
+	}
+
+	$effect(() => {
+		void songStore.ready.then(peek);
+	});
+
 	function exportAll() {
 		const date = new Date().toISOString().slice(0, 10);
 		download(`barsheets-${date}.txt`, joinSongs(songs.map(({ stored }) => stored.text)));
@@ -50,6 +110,8 @@
 <svelte:head>
 	<title>Barsheets</title>
 </svelte:head>
+
+<svelte:window onfocus={peek} />
 
 <div class="screen">
 	<header class="topbar">
@@ -77,6 +139,9 @@
 			>
 				Dark
 			</button>
+			<button class="btn" type="button" title="Add the barsheet on the clipboard" onclick={paste}>
+				Paste
+			</button>
 			<button class="btn" type="button" onclick={() => files?.click()}>Import</button>
 			<button class="btn" type="button" disabled={songs.length === 0} onclick={exportAll}>
 				Export all
@@ -92,6 +157,22 @@
 	{/if}
 	{#if notice}
 		<p class="notice" role="status">{notice}</p>
+	{/if}
+
+	{#if offered.length > 0}
+		<div class="notice offer" role="status">
+			<span>
+				{#if offered.length === 1}
+					The clipboard holds a barsheet: <strong>{titleOf(offered[0])}</strong>
+				{:else}
+					The clipboard holds {offered.length} barsheets
+				{/if}
+			</span>
+			<button class="btn primary" type="button" onclick={() => add(offered)}>
+				{offered.length === 1 ? 'Add it' : 'Add them'}
+			</button>
+			<button class="btn" type="button" onclick={decline}>Not now</button>
+		</div>
 	{/if}
 
 	{#if songs.length > 5}
@@ -167,6 +248,18 @@
 		font-size: 17px;
 		border-radius: 10px;
 		background: var(--strip);
+	}
+
+	.offer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.offer span {
+		flex: 1;
+		min-width: 200px;
 	}
 
 	.search {
