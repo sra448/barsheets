@@ -2,16 +2,17 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { EXAMPLE_SONG, NEW_SONG } from '#lib/core/example.js';
-	import { barsheetsIn, joinSongs } from '#lib/core/files.js';
+	import { barsheetsIn, joinSongs, tidy } from '#lib/core/files.js';
 	import { formatKey } from '#lib/core/key.js';
 	import { parse } from '#lib/core/parse.js';
 	import { prefs } from '#lib/prefs.svelte.js';
-	import { importSongs, songStore } from '#lib/songs.svelte.js';
+	import { songStore } from '#lib/songs.svelte.js';
 	import ExportCard from '#lib/ui/ExportCard.svelte';
+	import ImportCard from '#lib/ui/ImportCard.svelte';
 
 	let query = $state('');
 	let notice = $state('');
-	let files = $state<HTMLInputElement>();
+	let importing = $state(false);
 
 	const songs = $derived(
 		songStore.all
@@ -30,14 +31,6 @@
 		await goto(resolve('/song/[id]/edit', { id: song.id }));
 	}
 
-	async function importFiles() {
-		const picked = [...(files?.files ?? [])];
-		const added = importSongs(await Promise.all(picked.map((file) => file.text())));
-		notice =
-			added === 0 ? 'Nothing new in there.' : `Added ${added} ${added === 1 ? 'song' : 'songs'}.`;
-		if (files) files.value = '';
-	}
-
 	// CLIPBOARD
 
 	// Barsheets found on the clipboard that are not among the songs yet, offered in a banner.
@@ -45,34 +38,21 @@
 	let seen = '';
 	let declined = '';
 
-	const isNew = (text: string) => !songStore.all.some((song) => song.text.trim() === text.trim());
+	const isNew = (text: string) =>
+		!songStore.all.some((song) => tidy(song.text).trim() === text.trim());
 	const titleOf = (text: string) => parse(text).title ?? 'Untitled';
 
 	async function add(texts: string[]) {
 		const created = texts.filter(isNew).map((text) => songStore.create(text));
 		offered = [];
+		importing = false;
 		if (created.length === 1) await goto(resolve('/song/[id]', { id: created[0].id }));
 		else notice = `Added ${created.length} songs.`;
 	}
 
-	async function paste() {
-		let text: string;
-		try {
-			text = await navigator.clipboard.readText();
-		} catch {
-			notice = 'The browser did not allow reading the clipboard.';
-			return;
-		}
-		const found = barsheetsIn(text);
-		const fresh = found.filter(isNew);
-		if (found.length === 0) notice = 'The clipboard does not hold a barsheet.';
-		else if (fresh.length === 0) notice = 'That barsheet is among your songs already.';
-		else await add(fresh);
-	}
-
 	/**
 	 * Looks at the clipboard without being asked, which only some browsers allow and only once
-	 * the player has said yes to it. Everywhere else the Paste button does the same on a tap.
+	 * the player has said yes to it. Everywhere else the import card does the same on a tap.
 	 */
 	async function peek() {
 		try {
@@ -125,14 +105,6 @@
 			</div>
 		</div>
 		<div class="actions">
-			<input
-				bind:this={files}
-				type="file"
-				accept=".txt,text/plain"
-				multiple
-				hidden
-				onchange={importFiles}
-			/>
 			<button
 				class="btn"
 				class:on={prefs.dark}
@@ -142,10 +114,7 @@
 			>
 				Dark
 			</button>
-			<button class="btn" type="button" title="Add the barsheet on the clipboard" onclick={paste}>
-				Paste
-			</button>
-			<button class="btn" type="button" onclick={() => files?.click()}>Import</button>
+			<button class="btn" type="button" onclick={() => (importing = true)}>Import</button>
 			<button class="btn" type="button" disabled={songs.length === 0} onclick={exportAll}>
 				Export all
 			</button>
@@ -227,6 +196,7 @@
 	{/if}
 </div>
 
+<ImportCard open={importing} {isNew} onimport={add} onclose={() => (importing = false)} />
 <ExportCard text={exported} count={songs.length} onclose={() => (exported = undefined)} />
 
 <style>

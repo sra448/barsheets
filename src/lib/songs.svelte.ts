@@ -1,4 +1,4 @@
-import { splitSongs, tidy } from './core/files.js';
+import { tidy } from './core/files.js';
 
 // Songs live in this browser's IndexedDB and nowhere else. A stored song is its text plus the
 // little that is not part of the chart: how far the player has transposed it.
@@ -121,15 +121,4 @@ export function download(name: string, text: string): void {
 	const link = Object.assign(document.createElement('a'), { href: url, download: name });
 	link.click();
 	URL.revokeObjectURL(url);
-}
-
-/** Adds every song found in the given texts, skipping ones that are stored already. */
-export function importSongs(texts: string[]): number {
-	let added = 0;
-	for (const text of texts.flatMap(splitSongs)) {
-		if (songStore.all.some((song) => tidy(song.text).trim() === text.trim())) continue;
-		songStore.create(text);
-		added++;
-	}
-	return added;
 }
