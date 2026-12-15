@@ -82,6 +82,8 @@ Every change made here is written back to the text, so the text stays the single
 
 Not sketched yet. It needs: a list of songs with title and key, search, New barsheet, and import / export of all songs as files for backup.
 
+**Export all:** opens a card with every song as one text, songs separated by a line of dashes. Copy puts it on the clipboard; Save as file downloads it as `barsheets-<date>.txt`. Paste and Import on another device take either.
+
 **Paste:** a button adds the barsheet on the clipboard as a new song and opens it. Text that does not read as a barsheet (bars with chords, few lines the parser cannot place) is refused with a message, and so is a barsheet that is among the songs already. A clipboard with several songs, separated like a backup file, adds them all.
 
 **Clipboard offer:** where the browser lets the app read the clipboard without a tap (Chrome and Edge, once the player has allowed it), the list looks at the clipboard when it opens or gets the focus, and offers a new barsheet it finds there in a banner: Add it, or Not now. Other browsers only allow reading on a tap, so there the Paste button is the way.

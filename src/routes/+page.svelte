@@ -6,7 +6,8 @@
 	import { formatKey } from '#lib/core/key.js';
 	import { parse } from '#lib/core/parse.js';
 	import { prefs } from '#lib/prefs.svelte.js';
-	import { download, importSongs, songStore } from '#lib/songs.svelte.js';
+	import { importSongs, songStore } from '#lib/songs.svelte.js';
+	import ExportCard from '#lib/ui/ExportCard.svelte';
 
 	let query = $state('');
 	let notice = $state('');
@@ -97,9 +98,11 @@
 		void songStore.ready.then(peek);
 	});
 
+	// All songs as one text, while the export card is open.
+	let exported = $state<string>();
+
 	function exportAll() {
-		const date = new Date().toISOString().slice(0, 10);
-		download(`barsheets-${date}.txt`, joinSongs(songs.map(({ stored }) => stored.text)));
+		exported = joinSongs(songs.map(({ stored }) => stored.text));
 	}
 
 	function remove(id: string, title: string) {
@@ -223,6 +226,8 @@
 		</ul>
 	{/if}
 </div>
+
+<ExportCard text={exported} count={songs.length} onclose={() => (exported = undefined)} />
 
 <style>
 	.screen {
