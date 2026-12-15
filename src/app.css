@@ -235,3 +235,26 @@ a {
 	align-items: center;
 	gap: 8px;
 }
+
+/* PRINT — a song prints on one A4 sheet, landscape. The song view puts `printing` on the page
+   just before it is printed and fits the chart to the sheet. */
+@page {
+	size: A4 landscape;
+	margin: 10mm;
+}
+
+:root.printing {
+	--page: white;
+	print-color-adjust: exact;
+	-webkit-print-color-adjust: exact;
+}
+
+:root.printing body {
+	height: auto;
+}
+
+@media print {
+	dialog {
+		display: none;
+	}
+}

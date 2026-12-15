@@ -66,6 +66,11 @@
 		}
 	}
 
+	/* A printed sheet is wide, whatever the screen it is printed from. */
+	:global(:root.printing) .chart.two {
+		columns: 2;
+	}
+
 	section {
 		display: flex;
 		flex-direction: column;

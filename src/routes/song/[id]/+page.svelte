@@ -63,7 +63,29 @@
 		void [song, view, width, height, fontsLoaded]; // fit again whenever any of these change
 		if (sheet) fitChart(sheet);
 	});
+
+	// PRINT — the song on one A4 sheet, landscape. Just before printing the page takes the size
+	// of the sheet and the light colours, and the chart is fitted to that instead of the screen.
+	let wasDark = false;
+
+	function beforePrint() {
+		const root = document.documentElement;
+		if (root.classList.contains('printing')) return;
+		wasDark = root.classList.contains('dark');
+		root.classList.remove('dark');
+		root.classList.add('printing');
+		if (sheet) fitChart(sheet);
+	}
+
+	function afterPrint() {
+		const root = document.documentElement;
+		root.classList.remove('printing');
+		root.classList.toggle('dark', wasDark);
+		if (sheet) fitChart(sheet);
+	}
 </script>
+
+<svelte:window onbeforeprint={beforePrint} onafterprint={afterPrint} />
 
 <svelte:head>
 	<title>{song?.title ?? 'Barsheets'}</title>
@@ -226,5 +248,21 @@
 
 	.empty {
 		color: var(--text-muted);
+	}
+
+	/* On paper: the sheet inside its margins, no buttons, nothing cut off. */
+	:global(:root.printing) .screen {
+		width: 277mm;
+		height: 188mm;
+		padding: 0;
+		overflow: hidden;
+	}
+
+	:global(:root.printing) :is(.back, .actions) {
+		display: none;
+	}
+
+	:global(:root.printing) main {
+		overflow: hidden;
 	}
 </style>
