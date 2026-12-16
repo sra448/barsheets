@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { type ChordSymbol, formatChord } from '#lib/core/chord.js';
-	import { chordName, chordNotes, semitoneOf, type ToneRole, voicing } from '#lib/core/notes.js';
+	import { chordName, chordNotes, semitoneOf, voicing } from '#lib/core/notes.js';
 	import { format } from '#lib/theory/index.js';
 	import Keyboard from './Keyboard.svelte';
 
@@ -30,13 +30,6 @@
 	const enough = $derived(new Set(less?.enough.map((tone) => tone.step)));
 	const names = (tones: { note: Parameters<typeof format>[0] }[]) =>
 		tones.map((tone) => format(tone.note));
-
-	const ROLES: Record<ToneRole, string> = {
-		core: 'core',
-		colour: 'colour',
-		root: 'root',
-		spare: 'optional'
-	};
 
 	// The chord in root position, with the bass of a slash chord below it.
 	const keyboard = $derived.by(() => {
@@ -79,7 +72,6 @@
 						<li class:spare={less && !enough.has(tone.step)}>
 							<span class="note">{format(tone.note)}</span>
 							<span class="step">{tone.step}</span>
-							<span class="role">{ROLES[tone.role]}</span>
 						</li>
 					{/each}
 				</ol>
@@ -99,17 +91,19 @@
 			{/if}
 
 			{#if less}
+				<!-- What is enough once someone else plays the root: the smallest set, and the chord
+				     without its root when that is a chord the player knows by another name. -->
 				<div class="less">
-					<h3>With a bass player</h3>
-					<p>
-						<strong>{names(less.enough).join(' ')}</strong>
-						are enough. The faded notes and the rings on the keyboard can be left out.
-					</p>
+					<h3>With bass</h3>
+					<div class="option">
+						<span class="notes">{names(less.enough).join(' ')}</span>
+					</div>
 					{#if less.shape}
-						<p>
-							Without the root, the chord is the shape of
-							<strong>{less.shape.name}</strong>: {names(less.shape.tones).join(' ')}.
-						</p>
+						<div class="option">
+							<span class="or">or</span>
+							<span class="notes">{names(less.shape.tones).join(' ')}</span>
+							<span class="same">= {less.shape.name}</span>
+						</div>
 					{/if}
 				</div>
 			{/if}
@@ -194,11 +188,6 @@
 		font-size: 15px;
 	}
 
-	.role {
-		color: var(--text-muted);
-		font-size: 13px;
-	}
-
 	/* A note the player can leave out. */
 	li.spare {
 		background: none;
@@ -211,8 +200,9 @@
 
 	.less {
 		display: flex;
-		flex-direction: column;
-		gap: 6px;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 4px 18px;
 		padding-top: 14px;
 		border-top: 1px solid var(--border);
 	}
@@ -226,27 +216,24 @@
 		text-transform: uppercase;
 	}
 
-	.less p {
-		font-size: 17px;
-	}
-
-	p {
-		margin: 0;
-		font-size: 16px;
-		line-height: 1.4;
-	}
-
-	.bass {
+	.option {
 		display: flex;
-		align-items: center;
+		align-items: baseline;
 		gap: 8px;
 	}
 
-	.swatch {
-		width: 12px;
-		height: 12px;
-		border: 1px solid var(--ink);
-		border-radius: 50%;
-		background: var(--sea-green);
+	.notes {
+		font: 600 24px/1.2 var(--font-display);
+		word-spacing: 0.15em;
+	}
+
+	.or,
+	.same {
+		color: var(--text-muted);
+		font-size: 17px;
+	}
+
+	.same {
+		font-weight: 600;
 	}
 </style>
