@@ -10,7 +10,17 @@ export type ChordTone = {
 	note: PitchClass;
 	/** Semitones above the root, with 9ths, 11ths and 13ths above the octave. */
 	semitones: number;
+	role: ToneRole;
 };
+
+/**
+ * What a note does for its chord, which decides whether a player can leave it out:
+ * - `core`: the third and the seventh, which say what kind of chord it is;
+ * - `colour`: a note the symbol asks for by name (a 9, a 13, a sus4, a changed fifth);
+ * - `root`: needed by the band, though not from every player;
+ * - `spare`: the plain fifth, and a 9 that a 13 only implies. These add little.
+ */
+export type ToneRole = 'core' | 'colour' | 'root' | 'spare';
 
 const STEPS: Record<string, [Interval, number]> = {
 	'1': ['P1', 0],
@@ -51,7 +61,9 @@ const ORDINALS: Record<string, string> = {
  * name in words, or undefined when some part of it is not understood. Each place in the chord
  * (third, fifth, seventh, …) holds one step, so 'sus4' replaces the third and 'b5' the fifth.
  */
-function readQuality(quality: string): { steps: string[]; name: string } | undefined {
+function readQuality(
+	quality: string
+): { steps: string[]; name: string; implied: string[] } | undefined {
 	const places = new Map<number, string>([
 		[1, '1'],
 		[3, '3'],
@@ -146,7 +158,14 @@ function readQuality(quality: string): { steps: string[]; name: string } | undef
 	// 'C suspended fourth' and 'C added ninth' say it all; 'major' would only be in the way.
 	if (name === 'major' && /^(suspended|added)/u.test(changes[0] ?? '')) name = '';
 
-	return { steps: [...places.values()], name: [name, ...changes].filter(Boolean).join(', ') };
+	// An 11 or a 13 brings the 9 along without asking for it.
+	const implied = (size === '11' || size === '13') && places.get(9) === '9' ? ['9'] : [];
+
+	return {
+		steps: [...places.values()],
+		name: [name, ...changes].filter(Boolean).join(', '),
+		implied
+	};
 }
 
 /**
@@ -160,17 +179,80 @@ export function chordName(chord: ChordSymbol): string | undefined {
 	return `${format(chord.root)} ${name}${over}`;
 }
 
+function roleOf(step: string, steps: string[], implied: string[]): ToneRole {
+	if (step === '1') return 'root';
+	if (/^[♭𝄫]?[37]$/u.test(step)) return 'core';
+	// A suspended chord has a 2 or a 4 where its third would be.
+	if ((step === '2' || step === '4') && !steps.some((other) => /^♭?3$/u.test(other))) return 'core';
+	if (step === '5' || implied.includes(step)) return 'spare';
+	return 'colour';
+}
+
 /**
  * The notes a chord symbol stands for, from the root up, or undefined when its quality is not
  * understood. The bass of a slash chord is not among them unless the chord has that note anyway.
  */
 export function chordNotes(chord: ChordSymbol): ChordTone[] | undefined {
-	return readQuality(chord.quality)
-		?.steps.map((step) => {
+	const read = readQuality(chord.quality);
+	if (!read) return undefined;
+
+	const tones = read.steps
+		.map((step): ChordTone => {
 			const [interval, semitones] = STEPS[step];
-			return { step, note: transpose(chord.root, interval), semitones };
+			const role = roleOf(step, read.steps, read.implied);
+			return { step, note: transpose(chord.root, interval), semitones, role };
 		})
 		.sort((a, b) => a.semitones - b.semitones);
+
+	// A plain triad has too little without its fifth, so there the fifth counts.
+	const kept = tones.filter((tone) => tone.role === 'core' || tone.role === 'colour');
+	const fifth = tones.find((tone) => tone.step === '5');
+	if (kept.length < 2 && fifth) fifth.role = 'core';
+	return tones;
+}
+
+// PLAYING LESS
+
+// Chords a player knows the shape of, by their semitones from the root.
+const SHAPES: [number[], string][] = [
+	[[0, 4, 7], ''],
+	[[0, 3, 7], 'm'],
+	[[0, 3, 6], '°'],
+	[[0, 4, 8], '+'],
+	[[0, 4, 7, 11], 'Δ7'],
+	[[0, 3, 7, 10], 'm7'],
+	[[0, 4, 7, 10], '7'],
+	[[0, 3, 6, 10], 'ø']
+];
+
+/** How to play a chord with fewer notes when a bass player has its lowest note. */
+export type Voicing = {
+	/** The notes that are enough: the core and the colours. */
+	enough: ChordTone[];
+	/** The chord without its root, when that is a chord the player knows by another name. */
+	shape?: { name: string; tones: ChordTone[] };
+};
+
+/**
+ * What a player can leave out of a chord in a band, or undefined when there is nothing to leave
+ * out. With a bass player on the root, the root can go, and so can the notes that add little.
+ * In a slash chord the bass plays another note, so the root stays.
+ */
+export function voicing(chord: ChordSymbol): Voicing | undefined {
+	const tones = chordNotes(chord);
+	if (!tones) return undefined;
+
+	const slash = chord.bass !== undefined && chord.bass !== chord.root;
+	const enough = tones.filter((tone) => tone.role !== 'spare' && (slash || tone.role !== 'root'));
+	if (enough.length < 2 || enough.length === tones.length) return undefined;
+
+	const rootless = tones.filter((tone) => tone.role !== 'root');
+	const pattern = rootless.map((tone) => tone.semitones - rootless[0].semitones).join();
+	const known = slash ? undefined : SHAPES.find(([semitones]) => semitones.join() === pattern);
+	return {
+		enough,
+		...(known ? { shape: { name: format(rootless[0].note) + known[1], tones: rootless } } : {})
+	};
 }
 
 const LETTERS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };

@@ -1,7 +1,7 @@
 <script lang="ts">
 	type Props = {
 		/** Keys to mark, counted in semitones from the lowest C. */
-		marked: Map<number, 'root' | 'tone' | 'bass'>;
+		marked: Map<number, 'tone' | 'spare' | 'bass'>;
 		octaves: number;
 	};
 
@@ -80,5 +80,16 @@
 
 	.dot.bass {
 		fill: var(--sea-green);
+	}
+
+	/* A note that can be left out: a ring instead of a dot. */
+	.dot.spare {
+		fill: var(--white);
+		stroke: var(--amber-glow);
+		stroke-width: 2.5;
+	}
+
+	.black + .dot.spare {
+		fill: var(--ink);
 	}
 </style>

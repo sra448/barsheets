@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { type ChordSymbol, formatChord } from '#lib/core/chord.js';
-	import { chordName, chordNotes, semitoneOf } from '#lib/core/notes.js';
+	import { chordName, chordNotes, semitoneOf, type ToneRole, voicing } from '#lib/core/notes.js';
 	import { format } from '#lib/theory/index.js';
 	import Keyboard from './Keyboard.svelte';
 
@@ -25,6 +25,19 @@
 	// A bass note that the chord does not have anyway is one more note to play.
 	const bass = $derived(chord?.bass && chord.bass !== chord.root ? chord.bass : undefined);
 
+	// What a player in a band can leave out, and what is enough.
+	const less = $derived(chord ? voicing(chord) : undefined);
+	const enough = $derived(new Set(less?.enough.map((tone) => tone.step)));
+	const names = (tones: { note: Parameters<typeof format>[0] }[]) =>
+		tones.map((tone) => format(tone.note));
+
+	const ROLES: Record<ToneRole, string> = {
+		core: 'core',
+		colour: 'colour',
+		root: 'root',
+		spare: 'optional'
+	};
+
 	// The chord in root position, with the bass of a slash chord below it.
 	const keyboard = $derived.by(() => {
 		if (!chord) return undefined;
@@ -32,11 +45,11 @@
 		let root = semitoneOf(chord.root);
 		if (low !== undefined && root <= low) root += 12;
 
-		const marks: [number, 'root' | 'tone' | 'bass'][] = (tones ?? []).map((tone) => [
+		const marks: [number, 'tone' | 'spare' | 'bass'][] = (tones ?? []).map((tone) => [
 			root + tone.semitones,
-			tone.semitones === 0 ? 'root' : 'tone'
+			less && !enough.has(tone.step) ? 'spare' : 'tone'
 		]);
-		if (marks.length === 0) marks.push([root, 'root']);
+		if (marks.length === 0) marks.push([root, 'tone']);
 		if (low !== undefined) marks.push([low, 'bass']);
 
 		const highest = Math.max(...marks.map(([index]) => index));
@@ -63,9 +76,10 @@
 			{#if tones}
 				<ol>
 					{#each tones as tone (tone.step)}
-						<li>
+						<li class:spare={less && !enough.has(tone.step)}>
 							<span class="note">{format(tone.note)}</span>
 							<span class="step">{tone.step}</span>
+							<span class="role">{ROLES[tone.role]}</span>
 						</li>
 					{/each}
 				</ol>
@@ -82,6 +96,22 @@
 
 			{#if keyboard}
 				<Keyboard {...keyboard} />
+			{/if}
+
+			{#if less}
+				<div class="less">
+					<h3>With a bass player</h3>
+					<p>
+						<strong>{names(less.enough).join(' ')}</strong>
+						are enough. The faded notes and the rings on the keyboard can be left out.
+					</p>
+					{#if less.shape}
+						<p>
+							Without the root, the chord is the shape of
+							<strong>{less.shape.name}</strong>: {names(less.shape.tones).join(' ')}.
+						</p>
+					{/if}
+				</div>
 			{/if}
 		</div>
 	{/if}
@@ -162,6 +192,42 @@
 	.step {
 		color: var(--text-muted);
 		font-size: 15px;
+	}
+
+	.role {
+		color: var(--text-muted);
+		font-size: 13px;
+	}
+
+	/* A note the player can leave out. */
+	li.spare {
+		background: none;
+		box-shadow: inset 0 0 0 1.5px var(--strip);
+	}
+
+	li.spare .note {
+		color: var(--text-muted);
+	}
+
+	.less {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding-top: 14px;
+		border-top: 1px solid var(--border);
+	}
+
+	h3 {
+		margin: 0;
+		color: var(--text-muted);
+		font-size: 14px;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.less p {
+		font-size: 17px;
 	}
 
 	p {
